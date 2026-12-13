@@ -1,3 +1,7 @@
+4cb845a 2026-12-13 19:46 Revert "config(staging): árfolyam-szolgáltató leállítása (szándékos hiba)"
+586d32e 2026-12-13 19:45 config(staging): árfolyam-szolgáltató leállítása (szándékos hiba)
+b3706d8 2026-12-13 19:44 release(staging): 1.0.2
+d15a3c3 2026-12-13 19:44 sync: deploy/ a(z) f0eaf7a commitból
 8902892 2026-12-13 19:38 Revert "config(staging): árfolyam-szolgáltató leállítása (szándékos hiba)"
 b76a12a 2026-12-13 19:37 config(staging): árfolyam-szolgáltató leállítása (szándékos hiba)
 0967488 2026-12-13 19:36 Revert "release(staging): 1.0.1-hibas"

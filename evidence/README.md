@@ -5,7 +5,8 @@ fejlécük tartalmazza a parancsot, az időpontot és a commitot. Az időpontok 
 `gitops-log.txt`, amely a labor Git-szerverének `git log` kimenete.
 
 **Tiszta környezet:** a futás új könyvtárba készült friss klónból indult, a korábbi labor, a kötetek és az
-eszköz-gyorsítótár törlése után. A Docker image-gyorsítótára megmaradt. Ugyanezeket a parancsokat a
+eszköz-gyorsítótár törlése után. A Docker image-gyorsítótára megmaradt. Az árfolyam-próbát egy javítás után, az 1.0.2-es
+verzióval megismételtem, ezért annak fejlécében későbbi commit áll. Ugyanezeket a parancsokat a
 [GitHub Actions](https://github.com/DanteDuranda/netbank-devops/actions) üres gépen is lefuttatja.
 
 | Fájl | Mit igazol |
