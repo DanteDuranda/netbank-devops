@@ -1,0 +1,27 @@
+# Elkülönített tesztkörnyezet: saját, memóriában tárolt adatbázis, hostport nélkül.
+name: netbank-test
+
+services:
+  db:
+    image: postgres:18-alpine@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58
+    environment:
+      POSTGRES_USER: netbank
+      POSTGRES_DB: netbank
+      # Csak a hálózaton belül elérhető, eldobható tesztadatbázis.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    tmpfs: ["/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "netbank"]
+      interval: 1s
+      retries: 60
+
+  backend-tests:
+    image: netbank-backend:test
+    build: {context: backend, target: test}
+    environment: {DB_HOST: db, DB_PASSWORD: teszt}
+    depends_on:
+      db: {condition: service_healthy}
+
+  frontend-tests:
+    image: netbank-frontend:test
+    build: {context: frontend, target: test}

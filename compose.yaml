@@ -1,0 +1,68 @@
+# Helyi fejlesztői környezet. Használat: sh dev env && docker compose up --build --wait
+name: netbank
+
+x-hardening: &hardening
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  db:
+    image: postgres:18-alpine@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58
+    environment:
+      POSTGRES_USER: netbank
+      POSTGRES_DB: netbank
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?hiányzik a .env fájl, futtasd - sh dev env}
+    volumes: ["db-data:/var/lib/postgresql"]
+    healthcheck:
+      # TCP-n kérdez: az első indítás ideiglenes szervere csak a Unix socketen figyel.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "netbank"]
+      interval: 2s
+      retries: 30
+
+  # Ugyanaz a rögzített árfolyamú helyettesítő, mint a Kubernetes-laborban.
+  rates:
+    build:
+      context: deploy/chart/files/rates
+      dockerfile_inline: |
+        FROM nginxinc/nginx-unprivileged:alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
+        COPY default.conf /etc/nginx/conf.d/default.conf
+
+  backend:
+    <<: *hardening
+    build: {context: backend, target: runtime}
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: ${DB_PASSWORD:?}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?}
+      FLYWAY_LOCATIONS: classpath:db/migration,classpath:db/demo
+      RATES_URL: ${RATES_URL:-http://rates:8080}
+      RATES_API_KEY: ${RATES_API_KEY:-}
+      RATES_REFRESH_INTERVAL: ${RATES_REFRESH_INTERVAL:-30m}
+      RATES_MAX_AGE: ${RATES_MAX_AGE:-12h}
+    depends_on:
+      db: {condition: service_healthy}
+      rates: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/readyz"]
+      interval: 3s
+      retries: 40
+
+  frontend:
+    <<: *hardening
+    build: {context: frontend, target: runtime}
+    ports: ["127.0.0.1:${WEB_PORT:-8000}:8080"]
+    tmpfs: ["/tmp", "/etc/nginx/conf.d:uid=101,gid=101"]
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  db-data:

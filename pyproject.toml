@@ -1,0 +1,25 @@
+# Csak a próbák és a laborvezérlő beállításai; az alkalmazás Java és TypeScript.
+[tool.ruff]
+target-version = "py314"
+line-length = 110
+src = ["e2e", "tooling"]
+
+[tool.ruff.format]
+skip-magic-trailing-comma = true
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
+# RUF001-003: a magyar szövegekben szándékos a nem ASCII írásjel.
+# S310, S603, S607: a HTTP-címek és a külső parancsok rögzítettek vagy a fejlesztőtől jönnek.
+ignore = ["RUF001", "RUF002", "RUF003", "S310", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"e2e/test_*.py" = ["S101"]
+"tooling/lab.py" = ["S103", "S104", "S108", "S202"]
+
+[tool.pytest.ini_options]
+addopts = "-v --no-header --strict-markers -p no:cacheprovider"
+markers = ["outage: csak leállított árfolyam-szolgáltató mellett futtatható"]
