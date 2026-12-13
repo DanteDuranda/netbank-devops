@@ -521,6 +521,14 @@ def promote() -> None:
     log(f"PROMOTE OK: production = {image['version']}")
 
 
+def stop_stuck_sync(env: str) -> None:
+    """A hibás backendre váró szinkron feltartaná a revertet. Ugyanaz, mint az `argocd app terminate-op`."""
+    if get("application", env, "argocd")["status"].get("operationState", {}).get("phase") == "Running":
+        patch = '{"status": {"operationState": {"phase": "Terminating"}}}'
+        kubectl("patch", "application", env, "-n", "argocd", "--type=merge", "-p", patch, quiet=True)
+        log("a hibás kiadásra váró szinkron megszakítva")
+
+
 def rollback(env: str) -> None:
     state = State()
     path = f"deploy/envs/{env}/release.yaml"
@@ -531,6 +539,7 @@ def rollback(env: str) -> None:
     log(f"visszavonás: {state.git('log', '-1', '--format=%h %s', last)}")
     state.git("revert", "--no-edit", last)
     state.git("push", "--quiet", "origin", "HEAD:main")
+    stop_stuck_sync(env)
     image = state.release(env)
     wait_release(env, state.git("rev-parse", "HEAD"), image)
     log(f"ROLLBACK OK: {env} = {image['version']}")

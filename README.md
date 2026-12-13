@@ -8,7 +8,7 @@ Az alkalmazás a korábbi, Programrendszerek fejlesztése kurzusra készült pro
 köré a teljes DevOps-rész, és közben a pénzmozgás hibái is javítva lettek
 ([mi változott](docs/dontesek.md#meglévő-alkalmazás-továbbfejlesztése)).
 
-![Az ügyfél kezdőlapja](evidence/img/felulet.jpg)
+![Az ügyfél számlái](evidence/img/felulet.png)
 
 ## Indítás tiszta gépen
 

@@ -18,8 +18,9 @@ A labor a nem commitolt módosításokat figyelmeztetéssel kihagyja.
 fájljában. Az előléptetés az *Actions → Előléptetés productionre* gombbal indul. A visszaállítás
 `git revert <kiadási commit>` és push; a csak `release.yaml` fájlt érintő commit nem indít új kiadást.
 
-**Mi történik hibás kiadáskor?** Az új példány nem lesz kész, ezért a régi marad forgalomban, és az előléptetés is
-elutasítja. Mérés: [drill-badrelease.txt](../evidence/drill-badrelease.txt).
+**Mi történik hibás kiadáskor?** Az új backend nem lesz kész, ezért a régi marad forgalomban, az új felület ki sem
+kerül, és az előléptetés is elutasítja. Az Argo CD legfeljebb 3 percig vár a hibás példányra; a `sh dev rollback` ezt a
+várakozást megszakítja, hogy a revert azonnal érvényesüljön. Mérés: [drill-badrelease.txt](../evidence/drill-badrelease.txt).
 
 <a id="mentes"></a>
 ## Mentés és visszaállítás

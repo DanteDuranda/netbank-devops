@@ -24,6 +24,7 @@ több üzemeltetési kérdés merül fel, mint egy erre a célra írt mintaalkal
 **Alternatíva:** az Angular-fájlokat is a Spring Boot szolgálja ki. A külön nginx-image miatt a két rész külön
 skálázható, és a backend nem érhető el közvetlenül. Mikroszolgáltatásokra bontani nem érdemes: az utalásnak egyetlen
 adatbázis-tranzakcióban kell maradnia. **Ára:** két image-et kell együtt kiadni, ezért a `release.yaml` mindkettőt rögzíti.
+A felület csak a kész backend után frissül, így hibás backendhez nem kerül ki új felület.
 
 ## Árfolyam: tárolt érték, helyettesítő szolgáltató
 
