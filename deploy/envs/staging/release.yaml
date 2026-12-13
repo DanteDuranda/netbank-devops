@@ -1,5 +1,5 @@
 # Gép írja: a kiadás (release) vagy az előléptetés (promote). Visszaállítás: git revert.
 image:
-  version: ""
-  backend: ""
-  frontend: ""
+  version: "1.0.0-4117adc"
+  backend: "ghcr.io/danteduranda/netbank-devops-backend@sha256:96e8de4cd162932051b6bafb2c201918553fb0e7c78ab62fe6c6a1e25bb19269"
+  frontend: "ghcr.io/danteduranda/netbank-devops-frontend@sha256:4ee1f207484387143477135e5541c9f2d238030137a166091f0a6f0c6b2f579f"
