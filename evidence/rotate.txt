@@ -1,0 +1,221 @@
+# sh dev rotate
+# 2026-12-13 20:25 UTC, commit 0f57ca5
+
+ephemeral.random_password.app["production/jwt-access"]: Opening...
+ephemeral.random_password.app["staging/jwt-refresh"]: Opening...
+ephemeral.random_password.database["production"]: Opening...
+ephemeral.random_password.app["production/demo-password"]: Opening...
+ephemeral.random_password.grafana: Opening...
+ephemeral.random_password.app["production/jwt-refresh"]: Opening...
+ephemeral.random_password.app["staging/admin-password"]: Opening...
+ephemeral.random_password.database["staging"]: Opening...
+ephemeral.random_password.database["production"]: Open complete after 0s
+ephemeral.random_password.app["staging/jwt-refresh"]: Open complete after 0s
+ephemeral.random_password.app["staging/admin-password"]: Open complete after 0s
+ephemeral.random_password.app["production/jwt-access"]: Open complete after 0s
+ephemeral.random_password.app["production/jwt-refresh"]: Open complete after 0s
+ephemeral.random_password.app["production/demo-password"]: Open complete after 0s
+ephemeral.random_password.app["staging/jwt-access"]: Opening...
+ephemeral.random_password.database["staging"]: Open complete after 0s
+ephemeral.random_password.grafana: Open complete after 0s
+ephemeral.random_password.app["staging/demo-password"]: Opening...
+ephemeral.random_password.app["production/admin-password"]: Opening...
+ephemeral.random_password.app["staging/jwt-access"]: Open complete after 0s
+ephemeral.random_password.app["staging/demo-password"]: Open complete after 0s
+ephemeral.random_password.app["production/admin-password"]: Open complete after 0s
+kubernetes_namespace_v1.argocd: Refreshing state... [id=argocd]
+kubernetes_namespace_v1.monitoring: Refreshing state... [id=monitoring]
+kubernetes_namespace_v1.app["staging"]: Refreshing state... [id=netbank-staging]
+kubernetes_namespace_v1.app["production"]: Refreshing state... [id=netbank-production]
+kubernetes_secret_v1.app["staging"]: Refreshing state... [id=netbank-staging/app]
+kubernetes_secret_v1.database["production"]: Refreshing state... [id=netbank-production/database]
+kubernetes_resource_quota_v1.app["staging"]: Refreshing state... [id=netbank-staging/environment]
+kubernetes_secret_v1.grafana: Refreshing state... [id=monitoring/grafana-admin]
+kubernetes_secret_v1.database["staging"]: Refreshing state... [id=netbank-staging/database]
+kubernetes_resource_quota_v1.app["production"]: Refreshing state... [id=netbank-production/environment]
+kubernetes_secret_v1.app["production"]: Refreshing state... [id=netbank-production/app]
+helm_release.argocd: Refreshing state... [id=argocd]
+helm_release.root: Refreshing state... [id=root]
+ephemeral.random_password.app["staging/jwt-refresh"]: Closing...
+ephemeral.random_password.database["staging"]: Closing...
+ephemeral.random_password.database["production"]: Closing...
+ephemeral.random_password.grafana: Closing...
+ephemeral.random_password.app["production/jwt-refresh"]: Closing...
+ephemeral.random_password.app["production/admin-password"]: Closing...
+ephemeral.random_password.app["staging/demo-password"]: Closing...
+ephemeral.random_password.app["production/demo-password"]: Closing...
+ephemeral.random_password.app["staging/admin-password"]: Closing...
+ephemeral.random_password.app["staging/jwt-access"]: Closing...
+ephemeral.random_password.app["production/jwt-access"]: Closing...
+ephemeral.random_password.database["production"]: Close complete after 0s
+ephemeral.random_password.grafana: Close complete after 0s
+ephemeral.random_password.app["production/jwt-access"]: Close complete after 0s
+ephemeral.random_password.app["staging/jwt-refresh"]: Close complete after 0s
+ephemeral.random_password.app["staging/jwt-access"]: Close complete after 0s
+ephemeral.random_password.app["staging/admin-password"]: Close complete after 0s
+ephemeral.random_password.app["staging/demo-password"]: Close complete after 0s
+ephemeral.random_password.app["production/jwt-refresh"]: Close complete after 0s
+ephemeral.random_password.app["production/admin-password"]: Close complete after 0s
+ephemeral.random_password.app["production/demo-password"]: Close complete after 0s
+ephemeral.random_password.database["staging"]: Close complete after 0s
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place (current -> planned)
+
+OpenTofu will perform the following actions:
+
+  # kubernetes_secret_v1.app["production"] will be updated in-place
+  ~ resource "kubernetes_secret_v1" "app" {
+      ~ binary_data_wo                 = (write-only attribute)
+      ~ data_wo                        = (write-only attribute)
+      ~ data_wo_revision               = 3 -> 4
+        id                             = "netbank-production/app"
+        # (3 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+  # kubernetes_secret_v1.app["staging"] will be updated in-place
+  ~ resource "kubernetes_secret_v1" "app" {
+      ~ binary_data_wo                 = (write-only attribute)
+      ~ data_wo                        = (write-only attribute)
+      ~ data_wo_revision               = 3 -> 4
+        id                             = "netbank-staging/app"
+        # (3 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+  # kubernetes_secret_v1.database["production"] will be updated in-place
+  ~ resource "kubernetes_secret_v1" "database" {
+      ~ binary_data_wo                 = (write-only attribute)
+      ~ data_wo                        = (write-only attribute)
+      ~ data_wo_revision               = 3 -> 4
+        id                             = "netbank-production/database"
+        # (3 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+  # kubernetes_secret_v1.database["staging"] will be updated in-place
+  ~ resource "kubernetes_secret_v1" "database" {
+      ~ binary_data_wo                 = (write-only attribute)
+      ~ data_wo                        = (write-only attribute)
+      ~ data_wo_revision               = 3 -> 4
+        id                             = "netbank-staging/database"
+        # (3 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+  # kubernetes_secret_v1.grafana will be updated in-place
+  ~ resource "kubernetes_secret_v1" "grafana" {
+      ~ binary_data_wo                 = (write-only attribute)
+      ~ data_wo                        = (write-only attribute)
+      ~ data_wo_revision               = 3 -> 4
+        id                             = "monitoring/grafana-admin"
+        # (3 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+Plan: 0 to add, 5 to change, 0 to destroy.
+ephemeral.random_password.database["staging"]: Opening...
+ephemeral.random_password.database["production"]: Opening...
+ephemeral.random_password.grafana: Opening...
+ephemeral.random_password.app["production/admin-password"]: Opening...
+ephemeral.random_password.app["staging/jwt-access"]: Opening...
+ephemeral.random_password.app["production/jwt-refresh"]: Opening...
+ephemeral.random_password.app["production/demo-password"]: Opening...
+ephemeral.random_password.app["staging/jwt-refresh"]: Opening...
+ephemeral.random_password.app["production/jwt-access"]: Opening...
+ephemeral.random_password.database["production"]: Open complete after 0s
+ephemeral.random_password.grafana: Open complete after 0s
+ephemeral.random_password.database["staging"]: Open complete after 0s
+ephemeral.random_password.app["staging/demo-password"]: Opening...
+ephemeral.random_password.app["staging/admin-password"]: Opening...
+ephemeral.random_password.app["staging/jwt-access"]: Open complete after 0s
+ephemeral.random_password.app["production/demo-password"]: Open complete after 0s
+ephemeral.random_password.app["production/jwt-access"]: Open complete after 0s
+ephemeral.random_password.app["production/admin-password"]: Open complete after 0s
+ephemeral.random_password.app["staging/jwt-refresh"]: Open complete after 0s
+ephemeral.random_password.app["production/jwt-refresh"]: Open complete after 0s
+kubernetes_secret_v1.database["staging"]: Modifying... [id=netbank-staging/database]
+kubernetes_secret_v1.database["production"]: Modifying... [id=netbank-production/database]
+kubernetes_secret_v1.grafana: Modifying... [id=monitoring/grafana-admin]
+kubernetes_secret_v1.grafana: Modifications complete after 0s [id=monitoring/grafana-admin]
+ephemeral.random_password.grafana: Closing...
+ephemeral.random_password.grafana: Close complete after 0s
+kubernetes_secret_v1.database["production"]: Modifications complete after 0s [id=netbank-production/database]
+kubernetes_secret_v1.database["staging"]: Modifications complete after 0s [id=netbank-staging/database]
+ephemeral.random_password.database["staging"]: Closing...
+ephemeral.random_password.database["production"]: Closing...
+ephemeral.random_password.database["production"]: Close complete after 0s
+ephemeral.random_password.database["staging"]: Close complete after 0s
+ephemeral.random_password.app["staging/admin-password"]: Open complete after 0s
+ephemeral.random_password.app["staging/demo-password"]: Open complete after 0s
+kubernetes_secret_v1.app["production"]: Modifying... [id=netbank-production/app]
+kubernetes_secret_v1.app["staging"]: Modifying... [id=netbank-staging/app]
+kubernetes_secret_v1.app["staging"]: Modifications complete after 0s [id=netbank-staging/app]
+kubernetes_secret_v1.app["production"]: Modifications complete after 0s [id=netbank-production/app]
+ephemeral.random_password.app["staging/jwt-refresh"]: Closing...
+ephemeral.random_password.app["staging/demo-password"]: Closing...
+ephemeral.random_password.app["production/demo-password"]: Closing...
+ephemeral.random_password.app["staging/admin-password"]: Closing...
+ephemeral.random_password.app["production/jwt-refresh"]: Closing...
+ephemeral.random_password.app["production/jwt-access"]: Closing...
+ephemeral.random_password.app["staging/jwt-access"]: Closing...
+ephemeral.random_password.app["production/admin-password"]: Closing...
+ephemeral.random_password.app["production/demo-password"]: Close complete after 0s
+ephemeral.random_password.app["staging/demo-password"]: Close complete after 0s
+ephemeral.random_password.app["staging/admin-password"]: Close complete after 0s
+ephemeral.random_password.app["production/admin-password"]: Close complete after 0s
+ephemeral.random_password.app["staging/jwt-refresh"]: Close complete after 0s
+ephemeral.random_password.app["production/jwt-refresh"]: Close complete after 0s
+ephemeral.random_password.app["staging/jwt-access"]: Close complete after 0s
+ephemeral.random_password.app["production/jwt-access"]: Close complete after 0s
+
+Apply complete! Resources: 0 added, 5 changed, 0 destroyed.
+deployment.apps/backend restarted
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+deployment "backend" successfully rolled out
+pod/backend-699b699f8-n6srw condition met
+============================= test session starts ==============================
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+e2e/test_flows.py::test_expected_version_is_running PASSED               [ 14%]
+e2e/test_flows.py::test_frontend_serves_every_route_with_security_headers PASSED [ 28%]
+e2e/test_flows.py::test_flow_1_registration_approval_and_first_account PASSED [ 42%]
+e2e/test_flows.py::test_flow_2_transfer_with_safe_retry PASSED           [ 57%]
+e2e/test_flows.py::test_flow_3_currency_exchange_within_own_accounts PASSED [ 71%]
+e2e/test_flows.py::test_rejected_transfers_move_no_money PASSED          [ 85%]
+e2e/test_flows.py::test_metrics_are_not_public PASSED                    [100%]
+
+======================= 7 passed, 1 deselected in 1.72s ========================
+deployment.apps/backend restarted
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+deployment "backend" successfully rolled out
+pod/backend-575cbcb7bb-xhd28 condition met
+============================= test session starts ==============================
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+e2e/test_flows.py::test_expected_version_is_running PASSED               [ 14%]
+e2e/test_flows.py::test_frontend_serves_every_route_with_security_headers PASSED [ 28%]
+e2e/test_flows.py::test_flow_1_registration_approval_and_first_account PASSED [ 42%]
+e2e/test_flows.py::test_flow_2_transfer_with_safe_retry PASSED           [ 57%]
+e2e/test_flows.py::test_flow_3_currency_exchange_within_own_accounts PASSED [ 71%]
+e2e/test_flows.py::test_rejected_transfers_move_no_money PASSED          [ 85%]
+e2e/test_flows.py::test_metrics_are_not_public PASSED                    [100%]
+
+======================= 7 passed, 1 deselected in 2.11s ========================
+deployment.apps/grafana restarted
+[20:26:20Z] ROTATE OK

@@ -117,3 +117,4 @@ sh dev k get secret grafana-admin -n monitoring -o jsonpath='{.data.password}' |
 Minden titok cseréje: az `infra/variables.tf` fájlban a `secret_revision` növelése, commit, majd `sh dev rotate`. A
 parancs a Secretek után az adatbázis-szerepkör jelszavát is átírja, újraindítja a példányokat (ezek beállítják az új
 admin- és próbajelszót), és lefuttatja az e2e-próbát. A JWT-kulcs cseréje miatt mindenkinek újra be kell lépnie.
+Mérés: [rotate.txt](../evidence/rotate.txt).

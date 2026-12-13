@@ -6,8 +6,14 @@ fejlécük tartalmazza a parancsot, az időpontot és a commitot. Az időpontok 
 
 **Tiszta környezet:** a futás új könyvtárba készült friss klónból indult, a korábbi labor, a kötetek és az
 eszköz-gyorsítótár törlése után. A Docker image-gyorsítótára megmaradt. Az árfolyam-próbát egy javítás után, az 1.0.2-es
-verzióval megismételtem, ezért annak fejlécében későbbi commit áll. Ugyanezeket a parancsokat a
-[GitHub Actions](https://github.com/DanteDuranda/netbank-devops/actions) üres gépen is lefuttatja.
+verzióval megismételtem, ezért annak fejlécében későbbi commit áll. A
+jelszócserét is később, már futó laboron próbáltam.
+
+**GitHub Actions:** a `check`, `test`, `compose`, `scan`, `up` és `drill all` üres gépen is lefutott, utána a kiadás a
+GHCR-be és a staging `release.yaml` fájlba:
+[49157887095](https://github.com/DanteDuranda/netbank-devops/actions/runs/49157887095). Az első három futás ugyanazon a
+Maven-letöltésen bukott el; a harmadik naplója mutatta meg az okot (429, korlátozás). A javítást az [AI-használat](../docs/ai-hasznalat.md) írja le.
+A terhelést, a jelszócserét és a GitHubos előléptetést ott nem futtattam.
 
 | Fájl | Mit igazol |
 |---|---|
@@ -24,6 +30,7 @@ verzióval megismételtem, ezért annak fejlécében későbbi commit áll. Ugya
 | [drill-badrelease.txt](drill-badrelease.txt) | összeomló kiadás folyamatos forgalom alatt, majd revert |
 | [drill-restore.txt](drill-restore.txt) | teljes kötetvesztés és visszaállítás, RPO, RTO |
 | [drill-rates.txt](drill-rates.txt) | árfolyam-kiesés, élő riasztás, korlátozott működés, helyreállás |
+| [rotate.txt](rotate.txt) | minden titok cseréje, utána e2e mindkét környezetben |
 | [load.txt](load.txt) | terhelés és a mért SLI-k |
 
 ## Képek
