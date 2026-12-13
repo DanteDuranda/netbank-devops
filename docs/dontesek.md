@@ -4,8 +4,6 @@ Minden pont: mit választottam, mi volt az alternatíva, és mi az ára.
 
 ## Meglévő alkalmazás továbbfejlesztése
 
-Az alap egy korábbi saját netbank-projektem. Egy valódi, több szerepkörös rendszeren
-több üzemeltetési kérdés merül fel, mint egy erre a célra írt mintaalkalmazáson.
 **Ára:** előbb a hibáit kellett megtalálni és javítani. Mi változott:
 
 | Az eredeti állapot (mérve) | Javítás |

@@ -1,7 +1,6 @@
 # Az alkalmazás: funkciók és API
 
-Ez a leírás a korábbi saját projektem dokumentációjából származik,
-a projektmunkában történt változásokkal frissítve. A DevOps-részek leírása: [architektura.md](architektura.md).
+A DevOps-részek leírása: [architektura.md](architektura.md).
 
 ## 1. Technológiai stack
 
