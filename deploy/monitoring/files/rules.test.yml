@@ -45,12 +45,13 @@ tests:
     promql_expr_test:
       - {expr: 'netbank:transfer_good_ratio:rate1h', eval_time: 10m, exp_samples: [{labels: 'netbank:transfer_good_ratio:rate1h{namespace="p"}', value: 0.8}]}
 
+  # Árfolyam nélkül a mért érték +Inf; a promtool ezt bemenetként nem fogadja, ezért itt nagy szám áll helyette.
   - name: az árfolyam előbb öregszik, majd elavul; a teljesen hiányzó árfolyam azonnal riaszt
     interval: 10s
     input_series:
       - {series: 'netbank_exchange_rate_age_seconds{namespace="p",pod="a"}', values: '0+10x60'}
       - {series: 'netbank_exchange_rate_max_age_seconds{namespace="p",pod="a"}', values: '120x60'}
-      - {series: 'netbank_exchange_rate_age_seconds{namespace="q",pod="a"}', values: 'Infx60'}
+      - {series: 'netbank_exchange_rate_age_seconds{namespace="q",pod="a"}', values: '999999999x60'}
       - {series: 'netbank_exchange_rate_max_age_seconds{namespace="q",pod="a"}', values: '120x60'}
     alert_rule_test:
       - eval_time: 90s
