@@ -4,7 +4,7 @@ Többszerepkörös netbank DevOps-környezettel. Az ügyfél regisztrál, jóvá
 vált; az admin kezeli az ügyfeleket és a számlacsomagokat. Angular felület, Spring Boot backend és PostgreSQL két
 elkülönített Kubernetes-környezetben (staging és production). A kívánt állapotot Git tárolja, az Argo CD tartja fenn.
 
-Az alkalmazás a korábbi, Programrendszerek fejlesztése kurzusra készült projektem. Ebben a projektmunkában került
+Az alkalmazás egy korábbi saját projektem. Ebben a projektmunkában került
 köré a teljes DevOps-rész, és közben a pénzmozgás hibái is javítva lettek
 ([mi változott](docs/dontesek.md#meglévő-alkalmazás-továbbfejlesztése)).
 

@@ -6,7 +6,7 @@
 
 **Az én részem:**
 
-- **Az alkalmazás.** A netbank a saját, korábbi kurzusprojektem; erre épül minden, ami itt van.
+- **Az alkalmazás.** A netbank egy korábbi saját projektem; erre épül minden, ami itt van.
 - **Az irány.** Először egy másik, az AI által készített mintarendszerre épült a megoldás. Én kértem, hogy helyette a
   saját projektem kapja meg a DevOps-környezetet, külön repositoryban.
 - **A jóváhagyások.** A repository nyilvánossá tételéről és a gépemet érintő beavatkozásokról (a Docker és a WSL
