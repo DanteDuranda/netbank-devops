@@ -1020,7 +1020,7 @@ def drill_isolation() -> None:
     """A környezetek elkülönítése a hálózaton és a jogosultságokban."""
 
     def reach(host: str, port: str) -> str:
-        probe = f"nc -z -w 4 {host} {port} 2>&1 && echo nyitott || true"
+        probe = f"nc -v -z -w 4 {host} {port} 2>&1 || true"
         command = ["exec", "deploy/backend", "-n", namespace("staging"), "--", "sh", "-c", probe]
         result = kubectl(*command, quiet=True)
         log(f"  {host}:{port} → {result}")
@@ -1030,7 +1030,7 @@ def drill_isolation() -> None:
     def blocked(answer: str) -> bool:
         return "timed out" in answer
 
-    require(reach("db", "5432") == "nyitott", "staging backend → staging adatbázis: elérhető")
+    require(reach("db", "5432").endswith("open"), "staging backend → staging adatbázis: elérhető")
     other = f"db-0.db.{namespace('production')}.svc.cluster.local"
     require(blocked(reach(other, "5432")), "staging backend → production adatbázis: tiltva")
     require(blocked(reach("1.1.1.1", "443")), "staging backend → internet: tiltva")
