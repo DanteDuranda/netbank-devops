@@ -1,0 +1,49 @@
+# Minden környezetfüggő érték környezeti változóból jön. A titkoknak szándékosan nincs alapértéke:
+# hiányuk esetén az alkalmazás el sem indul.
+spring:
+  application.name: netbank-backend
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME:netbank}
+    username: ${DB_USER:netbank}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 2000
+      # Elveszett adatbázis-kapcsolat ne tartson fel kérést percekig.
+      data-source-properties: {connectTimeout: 2, socketTimeout: 15, tcpKeepAlive: true}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate # a sémát csak a Flyway módosíthatja
+  flyway.locations: ${FLYWAY_LOCATIONS:classpath:db/migration}
+  lifecycle.timeout-per-shutdown-phase: 20s
+
+server:
+  shutdown: graceful
+
+management:
+  server.port: 8081 # külön port: kívülről nem érhető el
+  endpoints.web.exposure.include: health, prometheus
+  endpoint.health:
+    probes: {enabled: true, add-additional-paths: true} # /livez és /readyz a fő porton
+    group.readiness.include: readinessState, schema
+  metrics.distribution.slo.http.server.requests: 50ms, 100ms, 200ms, 300ms, 500ms, 1s, 2s, 5s
+
+logging:
+  structured.format.console: logstash # soronként egy JSON, level és request_id mezővel
+  level.root: ${LOG_LEVEL:INFO}
+
+netbank:
+  version: ${APP_VERSION:dev}
+  jwt:
+    access-secret: ${JWT_ACCESS_SECRET}
+    refresh-secret: ${JWT_REFRESH_SECRET}
+  admin:
+    email: ${ADMIN_EMAIL:admin@netbank.test}
+    password: ${ADMIN_PASSWORD}
+  # Csak ott van értéke, ahol a kitalált ügyfelek is betöltődnek (db/demo).
+  demo.password: ${DEMO_PASSWORD:}
+  rates:
+    url: ${RATES_URL:https://v6.exchangerate-api.com}
+    api-key: ${RATES_API_KEY:}
+    refresh-interval: ${RATES_REFRESH_INTERVAL:30m}
+    max-age: ${RATES_MAX_AGE:12h}

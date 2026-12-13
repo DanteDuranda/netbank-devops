@@ -1,0 +1,10 @@
+**/node_modules
+**/target
+**/dist
+**/.angular
+**/__pycache__
+.git
+.local
+.env
+evidence
+docs
