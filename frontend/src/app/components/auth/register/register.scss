@@ -1,0 +1,55 @@
+.register-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding-block: 24px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  h2 {
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    font-weight: 650;
+  }
+
+  .error-box {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.4);
+    padding: 0.8rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    white-space: pre-line;
+  }
+
+  .ui-form {
+    width: min(100%, 460px);
+  }
+
+  .name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  label {
+    color: #e6f1ff;
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+
+  .ui-btn {
+    width: 100%;
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .register-container .name-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

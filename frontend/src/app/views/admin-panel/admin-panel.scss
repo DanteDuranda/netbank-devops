@@ -1,0 +1,258 @@
+.admin-panel {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.admin-panel h1 {
+  color: #f7f7f7;
+  margin-top: 0;
+  font-weight: 650;
+}
+
+.admin-panel h2,
+.admin-panel h3 {
+  color: rgba(255, 255, 255, 0.96);
+  font-weight: 600;
+}
+
+.admin-panel__card {
+  padding: 1.5rem;
+}
+
+.admin-panel__subtitle {
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 1.25rem;
+}
+
+.admin-panel__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-panel__tab--active {
+  border-color: var(--ui-border-focus, rgba(0, 130, 114, 0.65));
+  background: var(--ui-bg-strong, rgba(255, 255, 255, 0.12));
+  color: #fff;
+}
+
+.admin-panel__section {
+  margin-top: 0.5rem;
+}
+
+.admin-panel__search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.admin-panel__search .ui-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.admin-panel__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.admin-panel__table th,
+.admin-panel__table td {
+  text-align: left;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--ui-border, rgba(255, 255, 255, 0.18));
+}
+
+.admin-panel__table th {
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
+}
+
+.admin-panel__table td {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.admin-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+.admin-panel__empty {
+  color: rgba(255, 255, 255, 0.78);
+  opacity: 1;
+}
+
+.admin-panel__pager {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.admin-panel__detail {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.admin-panel__detail p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.admin-panel__detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.admin-panel__list {
+  margin: 0.35rem 0 1rem;
+  padding-left: 1.25rem;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+.admin-panel__hint {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 0.75rem;
+  max-width: 52rem;
+}
+
+.admin-panel__consolidate {
+  margin-bottom: 1rem;
+}
+
+.admin-panel__consolidate-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.admin-panel__consolidate-field {
+  flex: 1;
+  min-width: 14rem;
+}
+
+/* Must beat `.admin-panel__detail p` (otherwise warning stays white/grey). */
+.admin-panel__detail .admin-panel__consolidate-warning {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.88rem;
+  color: #ff6b6b;
+}
+
+.admin-panel__accounts-table,
+.admin-panel__detail-table {
+  margin-top: 0.5rem;
+}
+
+.admin-panel__detail h3 + .admin-panel__empty {
+  margin-top: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.admin-panel__bank-status-ddl {
+  max-width: none;
+}
+
+.admin-panel__packages-currency-note {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.admin-panel__packages-form {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  max-width: 28rem;
+}
+
+.admin-panel__packages-form .ui-field {
+  margin-bottom: 0;
+}
+
+.admin-panel__packages-input {
+  width: 100%;
+  max-width: none;
+}
+
+.admin-panel__packages-monthly-label {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+}
+
+.admin-panel__huf-mark {
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: rgba(180, 255, 236, 0.92);
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 130, 114, 0.45);
+  background: rgba(0, 130, 114, 0.18);
+}
+
+/* Hide number input spinners (Chrome, Edge, Safari, Firefox). */
+.admin-panel__number-input {
+  -moz-appearance: textfield;
+}
+
+.admin-panel__number-input::-webkit-outer-spin-button,
+.admin-panel__number-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.admin-panel__package-row--inactive td {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.admin-panel__pkg-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+}
+
+.admin-panel__pkg-badge--on {
+  color: rgba(200, 255, 230, 0.95);
+  border: 1px solid rgba(0, 130, 114, 0.45);
+  background: rgba(0, 130, 114, 0.2);
+}
+
+.admin-panel__pkg-badge--off {
+  color: rgba(255, 220, 200, 0.95);
+  border: 1px solid rgba(200, 100, 80, 0.45);
+  background: rgba(200, 80, 60, 0.18);
+}
+
+.admin-panel .ui-btn {
+  color: #f0fffb;
+}
+
+.admin-panel .ui-btn--ghost {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.admin-panel .ui-btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.admin-panel .ui-btn--ghost:disabled {
+  color: rgba(255, 255, 255, 0.38);
+}

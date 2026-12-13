@@ -1,0 +1,16 @@
+<nav>
+  @if (authService.isLoggedIn() && authService.isRestricted()) {
+    <div class="navbar-restricted">{{ 'USER.RESTRICTED_BANNER' | t }}</div>
+  }
+  <ng-container *ngIf="!authService.isLoggedIn(); else loggedIn">
+    <a routerLink="/register" routerLinkActive="active">{{ 'REGISTER.TITLE' | t }}</a>
+    <a routerLink="/login" routerLinkActive="active">{{ 'LOGIN.TITLE' | t}}</a>
+  </ng-container>
+
+  <ng-template #loggedIn>
+    <a *ngIf="!authService.isAdmin()" routerLink="/dashboard" routerLinkActive="active">{{ 'NAVBAR.TITLE' | t }}</a>
+    <a routerLink="/profile" routerLinkActive="active">{{ 'NAVBAR.PROFILE' | t }}</a>
+    <a *ngIf="authService.isAdmin()" routerLink="/admin" routerLinkActive="active">{{ 'NAVBAR.ADMIN' | t }}</a>
+    <a routerLink="/login" routerLinkActive="active" (click)="authService.logout()">{{ 'NAVBAR.LOGOUT' | t }}</a>
+  </ng-template>
+</nav>

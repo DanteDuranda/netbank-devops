@@ -1,0 +1,41 @@
+<div class="custom-dropdown" [class.custom-dropdown--disabled]="disabled">
+  <button
+    #trigger
+    type="button"
+    class="custom-dropdown__trigger"
+    [class.custom-dropdown__trigger--open]="isOpen()"
+    [disabled]="disabled"
+    (click)="onTriggerClick($event)"
+    role="combobox"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-haspopup]="'listbox'"
+    [attr.aria-controls]="isOpen() ? 'dropdown-listbox' : null">
+    <span class="custom-dropdown__label">{{ selectedLabel() }}</span>
+    <span class="custom-dropdown__arrow" aria-hidden="true"></span>
+  </button>
+
+  <div
+    #listbox
+    id="dropdown-listbox"
+    class="custom-dropdown__menu"
+    *ngIf="isOpen()"
+    role="listbox"
+    [attr.aria-label]="placeholder">
+    <div class="custom-dropdown__options">
+      <button
+        *ngFor="let option of options; let i = index"
+        [attr.data-index]="i"
+        type="button"
+        class="custom-dropdown__option"
+        [class.custom-dropdown__option--focused]="i === focusedIndex()"
+        [class.custom-dropdown__option--selected]="option.value === selectedValue()"
+        role="option"
+        [attr.aria-selected]="option.value === selectedValue()"
+        (mousedown)="onOptionMouseDown($event, option)"
+        (mouseenter)="focusedIndex.set(i)">
+        {{ option.label }}
+      </button>
+    </div>
+  </div>
+</div>
+

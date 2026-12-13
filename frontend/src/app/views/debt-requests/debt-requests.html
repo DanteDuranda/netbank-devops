@@ -1,0 +1,111 @@
+<div class="debt-requests app-page app-page--wide">
+  <section class="glass-card debt-requests__card">
+    <h1>{{ "DEBT_REQUEST.TITLE" | t }}</h1>
+    <p class="debt-requests__subtitle">{{ "DEBT_REQUEST.DESCRIPTION" | t }}</p>
+
+    <form [formGroup]="requestForm" (ngSubmit)="submitRequest()" class="debt-requests__form">
+      <label class="ui-field">
+        {{ "DEBT_REQUEST.CONTACT" | t }}
+        <app-custom-dropdown
+          [options]="contactDropdownOptions()"
+          [placeholder]="'DEBT_REQUEST.CONTACT_PLACEHOLDER' | t"
+          formControlName="recipientEmail">
+        </app-custom-dropdown>
+      </label>
+
+      <label class="ui-field">
+        {{ "DEBT_REQUEST.RECEIVE_ACCOUNT" | t }}
+        <app-custom-dropdown
+          [options]="receiveAccountDropdownOptions()"
+          [placeholder]="'DEBT_REQUEST.RECEIVE_ACCOUNT_PLACEHOLDER' | t"
+          (selectionChange)="onRequesterAccountSelected($event)"
+          formControlName="requesterAccountId">
+        </app-custom-dropdown>
+      </label>
+
+      <div class="debt-requests__row">
+        <label class="ui-field">
+          {{ "DEBT_REQUEST.AMOUNT" | t }}
+          <input class="ui-input" type="number" formControlName="amount">
+        </label>
+        <label class="ui-field">
+          {{ "DEBT_REQUEST.CURRENCY" | t }}
+          <app-custom-dropdown
+            [options]="currencyOptions"
+            placeholder="HUF"
+            formControlName="currency">
+          </app-custom-dropdown>
+        </label>
+      </div>
+
+      <label class="ui-field">
+        {{ "DEBT_REQUEST.DESCRIPTION_LABEL" | t }}
+        <textarea class="ui-textarea" rows="2" maxlength="255" formControlName="description"
+                  [placeholder]="'DEBT_REQUEST.DESCRIPTION_PLACEHOLDER' | t"></textarea>
+      </label>
+
+      <button class="ui-btn" type="submit" [disabled]="requestForm.invalid || isSubmitting()">
+        {{ isSubmitting() ? ("DEBT_REQUEST.SENDING" | t) : ("DEBT_REQUEST.SEND" | t) }}
+      </button>
+    </form>
+  </section>
+
+  <section class="glass-card debt-requests__card">
+    <h2>{{ "DEBT_REQUEST.INCOMING_TITLE" | t }}</h2>
+    <div class="chart-empty" *ngIf="!isLoading() && incomingRequests().length === 0">{{ "DEBT_REQUEST.EMPTY_INCOMING" | t }}</div>
+    <table class="debt-requests__table" *ngIf="incomingRequests().length > 0">
+      <thead>
+      <tr>
+        <th>{{ "DEBT_REQUEST.REQUESTER" | t }}</th>
+        <th>{{ "DEBT_REQUEST.AMOUNT" | t }}</th>
+        <th>{{ "DEBT_REQUEST.DESCRIPTION_LABEL" | t }}</th>
+        <th>{{ "DEBT_REQUEST.STATUS" | t }}</th>
+        <th>{{ "DEBT_REQUEST.ACTIONS" | t }}</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let row of incomingRequests()">
+        <td>{{ row.requesterName }}</td>
+        <td>{{ row.amount }} {{ row.currency }}</td>
+        <td>{{ row.description || "-" }}</td>
+        <td>
+          <span [class]="statusClass(row.status)">{{ ("DEBT_REQUEST.STATUS_" + row.status) | t }}</span>
+        </td>
+        <td class="debt-requests__actions">
+          <button class="ui-btn ui-btn--compact" type="button" *ngIf="isPending(row.status)" (click)="acceptRequest(row.id)">
+            {{ "DEBT_REQUEST.APPLY" | t }}
+          </button>
+          <button class="ui-btn ui-btn--compact ui-btn--ghost" type="button" *ngIf="isPending(row.status)" (click)="declineRequest(row.id)">
+            {{ "DEBT_REQUEST.DECLINE" | t }}
+          </button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="glass-card debt-requests__card">
+    <h2>{{ "DEBT_REQUEST.OUTGOING_TITLE" | t }}</h2>
+    <div class="chart-empty" *ngIf="!isLoading() && outgoingRequests().length === 0">{{ "DEBT_REQUEST.EMPTY_OUTGOING" | t }}</div>
+    <table class="debt-requests__table" *ngIf="outgoingRequests().length > 0">
+      <thead>
+      <tr>
+        <th>{{ "DEBT_REQUEST.RECIPIENT" | t }}</th>
+        <th>{{ "DEBT_REQUEST.AMOUNT" | t }}</th>
+        <th>{{ "DEBT_REQUEST.DESCRIPTION_LABEL" | t }}</th>
+        <th>{{ "DEBT_REQUEST.STATUS" | t }}</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let row of outgoingRequests()">
+        <td>{{ row.recipientName }}</td>
+        <td>{{ row.amount }} {{ row.currency }}</td>
+        <td>{{ row.description || "- " }}</td>
+        <td>
+          <span [class]="statusClass(row.status)">{{ ("DEBT_REQUEST.STATUS_" + row.status) | t }}</span>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

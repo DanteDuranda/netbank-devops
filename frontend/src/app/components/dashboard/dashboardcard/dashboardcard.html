@@ -1,0 +1,17 @@
+<div class="card-main-container" [ngClass]="tileClass" (click)="navigate()">
+  <div
+    *ngIf="bgImage"
+    class="card-bg-image"
+    [ngStyle]="{ 'background-image': 'url(' + bgImage + ')' }">
+  </div>
+
+  <img
+    *ngIf="cornerIconSvg"
+    class="corner-icon"
+    [src]="cornerIconSvg"
+    alt="icon"
+  />
+  <div class="tile-icon">{{ separator }}</div>
+  <div class="tile-title">{{ title }}</div>
+  <div class="tile-subtitle">{{ subtitle }}</div>
+</div>

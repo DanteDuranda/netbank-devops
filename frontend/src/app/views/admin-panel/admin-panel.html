@@ -1,0 +1,460 @@
+<div class="admin-panel app-page app-page--wide">
+  <section class="glass-card admin-panel__card">
+    <h1>{{ 'ADMIN.TITLE' | t }}</h1>
+    <p class="admin-panel__subtitle">{{ 'ADMIN.DESCRIPTION' | t }}</p>
+
+    <nav class="admin-panel__tabs">
+      <button type="button" class="ui-btn ui-btn--ghost" [class.admin-panel__tab--active]="tab() === 'pending'" (click)="setTab('pending')">
+        {{ 'ADMIN.TAB_PENDING' | t }}
+      </button>
+      <button type="button" class="ui-btn ui-btn--ghost" [class.admin-panel__tab--active]="tab() === 'users'" (click)="setTab('users')">
+        {{ 'ADMIN.TAB_USERS' | t }}
+      </button>
+      <button type="button" class="ui-btn ui-btn--ghost" [class.admin-panel__tab--active]="tab() === 'transactions'" (click)="setTab('transactions')">
+        {{ 'ADMIN.TAB_TRANSACTIONS' | t }}
+      </button>
+      <button type="button" class="ui-btn ui-btn--ghost" [class.admin-panel__tab--active]="tab() === 'appointments'" (click)="setTab('appointments')">
+        {{ 'ADMIN.TAB_APPOINTMENTS' | t }}
+      </button>
+      <button type="button" class="ui-btn ui-btn--ghost" [class.admin-panel__tab--active]="tab() === 'packages'" (click)="setTab('packages')">
+        {{ 'ADMIN.TAB_PACKAGES' | t }}
+      </button>
+    </nav>
+
+    @if (tab() === 'pending') {
+      <div class="admin-panel__section">
+        @if (pending().length === 0) {
+          <p class="admin-panel__empty">{{ 'ADMIN.NO_PENDING' | t }}</p>
+        } @else {
+          <table class="admin-panel__table">
+            <thead>
+              <tr>
+                <th>{{ 'ADMIN.COL_EMAIL' | t }}</th>
+                <th>{{ 'ADMIN.COL_NAME' | t }}</th>
+                <th>{{ 'ADMIN.COL_CREATED' | t }}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (u of pending(); track u.id) {
+                <tr>
+                  <td>{{ u.email }}</td>
+                  <td>{{ displayName(u) }}</td>
+                  <td>{{ u.createdAt | date: 'short' }}</td>
+                  <td class="admin-panel__actions">
+                    <button type="button" class="ui-btn ui-btn--compact" (click)="approve(u.id)">{{ 'ADMIN.APPROVE' | t }}</button>
+                    <button type="button" class="ui-btn ui-btn--compact ui-btn--ghost" (click)="reject(u.id)">{{ 'ADMIN.REJECT' | t }}</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+    }
+
+    @if (tab() === 'users') {
+      <div class="admin-panel__section">
+        <div class="admin-panel__search">
+          <input class="ui-input" type="search" [(ngModel)]="userSearchQuery" [placeholder]="'ADMIN.SEARCH_PLACEHOLDER' | t" />
+          <button type="button" class="ui-btn" (click)="searchUsers(0)">{{ 'ADMIN.SEARCH' | t }}</button>
+        </div>
+        @if (usersPage(); as page) {
+          @if (page.content.length === 0) {
+            <p class="admin-panel__empty">{{ 'ADMIN.NO_USERS' | t }}</p>
+          } @else {
+            <table class="admin-panel__table">
+              <thead>
+                <tr>
+                  <th>{{ 'ADMIN.COL_EMAIL' | t }}</th>
+                  <th>{{ 'ADMIN.COL_NAME' | t }}</th>
+                  <th>{{ 'ADMIN.COL_STATUS' | t }}</th>
+                  <th>{{ 'ADMIN.COL_ROLE' | t }}</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (u of page.content; track u.id) {
+                  <tr>
+                    <td>{{ u.email }}</td>
+                    <td>{{ displayName(u) }}</td>
+                    <td>{{ ('ADMIN.ACCOUNT_STATUS.' + u.accountStatus) | t }}</td>
+                    <td>{{ ('ADMIN.ROLE.' + u.role) | t }}</td>
+                    <td>
+                      <button type="button" class="ui-btn ui-btn--compact ui-btn--ghost" (click)="loadUserDetail(u)">{{ 'ADMIN.USER_DETAIL' | t }}</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+            @if (page.totalPages > 1) {
+              <div class="admin-panel__pager">
+                <button type="button" class="ui-btn ui-btn--ghost" [disabled]="page.number <= 0" (click)="searchUsers(page.number - 1)">{{ 'ADMIN.PREV' | t }}</button>
+                <span>{{ 'ADMIN.PAGE' | t }} {{ page.number + 1 }} {{ 'ADMIN.OF' | t }} {{ page.totalPages }}</span>
+                <button type="button" class="ui-btn ui-btn--ghost" [disabled]="page.number >= page.totalPages - 1" (click)="searchUsers(page.number + 1)">{{ 'ADMIN.NEXT' | t }}</button>
+              </div>
+            }
+          }
+        }
+        @if (selectedDetail(); as d) {
+          <div class="admin-panel__detail glass-card">
+            <h2>{{ displayName(d.user) }}</h2>
+            <p>
+              {{ d.user.email }} · {{ ('ADMIN.ACCOUNT_STATUS.' + d.user.accountStatus) | t }} ·
+              {{ ('ADMIN.ROLE.' + d.user.role) | t }}
+            </p>
+            @if (d.user.role !== 'ADMIN') {
+              <div class="admin-panel__detail-actions">
+                <button type="button" class="ui-btn ui-btn--compact" (click)="setStatus(d.user.id, 'ACTIVE')">{{ 'ADMIN.SET_ACTIVE' | t }}</button>
+                <button type="button" class="ui-btn ui-btn--compact" (click)="setStatus(d.user.id, 'RESTRICTED')">{{ 'ADMIN.SET_RESTRICTED' | t }}</button>
+                <button type="button" class="ui-btn ui-btn--compact ui-btn--ghost" (click)="setStatus(d.user.id, 'SUSPENDED')">{{ 'ADMIN.SET_SUSPENDED' | t }}</button>
+              </div>
+            }
+            <h3>{{ 'ADMIN.ACCOUNTS' | t }}</h3>
+            <p class="admin-panel__hint">{{ 'ADMIN.CONSOLIDATE_HINT' | t }}</p>
+            <div class="admin-panel__consolidate">
+              <div class="admin-panel__consolidate-row">
+                <label class="ui-field admin-panel__consolidate-field">
+                  {{ 'ADMIN.CONSOLIDATE_FROM' | t }}
+                  <app-custom-dropdown
+                    [ngModel]="consolidateFrom"
+                    (ngModelChange)="onConsolidateFromModelChange($event)"
+                    [options]="consolidateFromDropdownOptions(d)"
+                    [placeholder]="'ADMIN.CONSOLIDATE_PICK' | t"
+                  />
+                </label>
+                <label class="ui-field admin-panel__consolidate-field">
+                  {{ 'ADMIN.CONSOLIDATE_TO' | t }}
+                  <app-custom-dropdown
+                    [(ngModel)]="consolidateTo"
+                    [options]="consolidateToDropdownOptions(d)"
+                    [placeholder]="'ADMIN.CONSOLIDATE_PICK' | t"
+                  />
+                </label>
+                @if (consolidateFrom && consolidateToDestinationCount(d) === 0) {
+                  <p class="admin-panel__consolidate-warning">{{ 'ADMIN.CONSOLIDATE_NO_DESTINATION' | t }}</p>
+                }
+                <button
+                  type="button"
+                  class="ui-btn ui-btn--compact"
+                  [disabled]="!consolidateFrom || !consolidateTo"
+                  (click)="runConsolidate(d)"
+                >
+                  {{ 'ADMIN.CONSOLIDATE_RUN' | t }}
+                </button>
+              </div>
+            </div>
+            <table class="admin-panel__table admin-panel__accounts-table">
+              <thead>
+                <tr>
+                  <th>{{ 'ADMIN.COL_NAME' | t }}</th>
+                  <th>{{ 'ADMIN.COL_ACCOUNT_NUMBER' | t }}</th>
+                  <th>{{ 'ADMIN.COL_AMOUNT' | t }}</th>
+                  <th>{{ 'ADMIN.COL_BANK_STATUS' | t }}</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (a of d.accounts; track accountNumberKey(a)) {
+                  <tr>
+                    <td>{{ a.name }}</td>
+                    <td>{{ a.accountNumber }}</td>
+                    <td>{{ a.balance }} {{ a.currency }}</td>
+                    <td>
+                      <app-custom-dropdown
+                        class="admin-panel__bank-status-ddl"
+                        [(ngModel)]="bankStatusPick[accountNumberKey(a)]"
+                        [options]="bankStatusDropdownOptions()"
+                      />
+                    </td>
+                    <td class="admin-panel__actions">
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn--compact"
+                        (click)="saveBankAccountStatus(d, accountNumberKey(a))"
+                      >
+                        {{ 'ADMIN.SAVE_BANK_STATUS' | t }}
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+            <h3>{{ 'ADMIN.APPTS' | t }}</h3>
+            @if (d.appointments.length === 0) {
+              <p class="admin-panel__empty">{{ 'ADMIN.NO_USER_APPOINTMENTS' | t }}</p>
+            } @else {
+              <table class="admin-panel__table admin-panel__detail-table">
+                <thead>
+                  <tr>
+                    <th>{{ 'ADMIN.COL_WHEN' | t }}</th>
+                    <th>{{ 'ADMIN.COL_USER' | t }}</th>
+                    <th>{{ 'ADMIN.COL_BRANCH' | t }}</th>
+                    <th>{{ 'ADMIN.COL_TYPE' | t }}</th>
+                    <th>{{ 'ADMIN.COL_STATUS' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (ap of d.appointments; track ap.id) {
+                    <tr>
+                      <td>{{ ap.datetimeLocal | slice:0:16 }}</td>
+                      <td>{{ ap.userEmail }}</td>
+                      <td>{{ ap.branchName }}</td>
+                      <td>{{ ('APPOINTMENTS.TYPE.' + ap.type) | t }}</td>
+                      <td>{{ ('ADMIN.APPOINTMENT_STATUS.' + ap.status) | t }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+            <h3>{{ 'ADMIN.DEBT_REQUESTS_SECTION' | t }}</h3>
+            @if (!d.debtRequests?.length) {
+              <p class="admin-panel__empty">{{ 'ADMIN.NO_USER_DEBT_REQUESTS' | t }}</p>
+            } @else {
+              <table class="admin-panel__table admin-panel__detail-table">
+                <thead>
+                  <tr>
+                    <th>{{ 'ADMIN.COL_DATE' | t }}</th>
+                    <th>{{ 'ADMIN.COL_DEBT_DIRECTION' | t }}</th>
+                    <th>{{ 'ADMIN.COL_COUNTERPARTY' | t }}</th>
+                    <th>{{ 'ADMIN.COL_AMOUNT' | t }}</th>
+                    <th>{{ 'DEBT_REQUEST.DESCRIPTION_LABEL' | t }}</th>
+                    <th>{{ 'ADMIN.COL_STATUS' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of d.debtRequests ?? []; track row.request.id) {
+                    <tr>
+                      <td>{{ row.request.createdAt | date: 'short' }}</td>
+                      <td>{{ ('ADMIN.DEBT_DIRECTION.' + row.perspective) | t }}</td>
+                      <td>
+                        @if (row.perspective === 'OUTGOING') {
+                          {{ row.request.recipientName }} · {{ row.request.recipientEmail }}
+                        } @else {
+                          {{ row.request.requesterName }} · {{ row.request.requesterEmail }}
+                        }
+                      </td>
+                      <td>{{ row.request.amount }} {{ row.request.currency }}</td>
+                      <td>{{ row.request.description || '—' }}</td>
+                      <td>{{ ('DEBT_REQUEST.STATUS_' + row.request.status) | t }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+            <h3>{{ 'ADMIN.RECENT_TX' | t }}</h3>
+            @if (d.recentTransactions.length === 0) {
+              <p class="admin-panel__empty">{{ 'ADMIN.NO_USER_RECENT_TX' | t }}</p>
+            } @else {
+              <table class="admin-panel__table admin-panel__detail-table">
+                <thead>
+                  <tr>
+                    <th>{{ 'ADMIN.COL_DATE' | t }}</th>
+                    <th>{{ 'ADMIN.COL_FROM' | t }}</th>
+                    <th>{{ 'ADMIN.COL_TO' | t }}</th>
+                    <th>{{ 'ADMIN.COL_AMOUNT' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (tx of d.recentTransactions; track tx.id) {
+                    <tr>
+                      <td>{{ tx.date | date: 'short' }}</td>
+                      <td>{{ tx.fromAccountName }} ({{ tx.fromAccountId }})</td>
+                      <td>{{ tx.toAccountName }} ({{ tx.toAccountId }})</td>
+                      <td>{{ tx.value }} {{ tx.currency }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (tab() === 'transactions') {
+      <div class="admin-panel__section">
+        @if (txPage(); as tp) {
+          @if (tp.content.length === 0) {
+            <p class="admin-panel__empty">{{ 'ADMIN.NO_TX' | t }}</p>
+          } @else {
+            <table class="admin-panel__table">
+              <thead>
+                <tr>
+                  <th>{{ 'ADMIN.COL_DATE' | t }}</th>
+                  <th>{{ 'ADMIN.COL_FROM' | t }}</th>
+                  <th>{{ 'ADMIN.COL_TO' | t }}</th>
+                  <th>{{ 'ADMIN.COL_AMOUNT' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (tx of tp.content; track tx.id) {
+                  <tr>
+                    <td>{{ tx.date | date: 'short' }}</td>
+                    <td>{{ tx.fromAccountName }} ({{ tx.fromAccountId }})</td>
+                    <td>{{ tx.toAccountName }} ({{ tx.toAccountId }})</td>
+                    <td>{{ tx.value }} {{ tx.currency }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+            @if (tp.totalPages > 1) {
+              <div class="admin-panel__pager">
+                <button type="button" class="ui-btn ui-btn--ghost" [disabled]="tp.number <= 0" (click)="loadTx(tp.number - 1)">{{ 'ADMIN.PREV' | t }}</button>
+                <span>{{ 'ADMIN.PAGE' | t }} {{ tp.number + 1 }} {{ 'ADMIN.OF' | t }} {{ tp.totalPages }}</span>
+                <button type="button" class="ui-btn ui-btn--ghost" [disabled]="tp.number >= tp.totalPages - 1" (click)="loadTx(tp.number + 1)">{{ 'ADMIN.NEXT' | t }}</button>
+              </div>
+            }
+          }
+        }
+      </div>
+    }
+
+    @if (tab() === 'appointments') {
+      <div class="admin-panel__section">
+        @if (appointments().length === 0) {
+          <p class="admin-panel__empty">{{ 'ADMIN.NO_APPTS' | t }}</p>
+        } @else {
+          <table class="admin-panel__table">
+            <thead>
+              <tr>
+                <th>{{ 'ADMIN.COL_USER' | t }}</th>
+                <th>{{ 'ADMIN.COL_WHEN' | t }}</th>
+                <th>{{ 'ADMIN.COL_TYPE' | t }}</th>
+                <th>{{ 'ADMIN.COL_BRANCH' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (a of appointments(); track a.id) {
+                <tr>
+                  <td>{{ a.userEmail }}</td>
+                  <td>{{ a.datetimeLocal | slice:0:16 }}</td>
+                  <td>{{ ('APPOINTMENTS.TYPE.' + a.type) | t }}</td>
+                  <td>{{ a.branchName }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+    }
+
+    @if (tab() === 'packages') {
+      <div class="admin-panel__section">
+        <p class="admin-panel__hint">{{ 'ADMIN.PACKAGES_HINT' | t }}</p>
+        <div class="admin-panel__packages-form">
+          <label class="ui-field">
+            {{ 'ADMIN.COL_PACKAGE_ID' | t }}
+            <input class="ui-input admin-panel__packages-input" type="text" [(ngModel)]="newPackageId" maxlength="48" autocomplete="off" />
+          </label>
+          <label class="ui-field">
+            {{ 'ADMIN.PACKAGE_NAME' | t }}
+            <input class="ui-input admin-panel__packages-input" type="text" [(ngModel)]="newPackageName" maxlength="50" autocomplete="off" />
+          </label>
+          <p class="admin-panel__packages-currency-note">{{ 'ADMIN.PACKAGES_CURRENCY_HUF' | t }}</p>
+          <label class="ui-field">
+            {{ 'ACCOUNT_CREATE.ACCOUNT_TYPE' | t }}
+            <app-custom-dropdown
+              [(ngModel)]="newPackageType"
+              [options]="packageTypeOptions()"
+              [placeholder]="'ACCOUNT_CREATE.ACCOUNT_TYPE_PLACEHOLDER' | t"
+            />
+          </label>
+          <label class="ui-field">
+            <span class="admin-panel__packages-monthly-label">
+              {{ 'ACCOUNT_CREATE.MONTHLY_PRICE' | t }}
+              <span class="admin-panel__huf-mark">HUF</span>
+            </span>
+            <input
+              class="ui-input admin-panel__packages-input admin-panel__number-input"
+              type="number"
+              [(ngModel)]="newPackageMonthly"
+              min="0"
+              step="0.01"
+            />
+          </label>
+          <label class="ui-field">
+            {{ 'ACCOUNT_CREATE.TRANSACTION_FEE' | t }} (%)
+            <input
+              class="ui-input admin-panel__packages-input admin-panel__number-input"
+              type="number"
+              [(ngModel)]="newPackageTxFee"
+              min="0"
+              step="0.0001"
+            />
+          </label>
+          <label class="ui-field">
+            {{ 'ACCOUNT_CREATE.EXCHANGE_FEE' | t }} (%)
+            <input
+              class="ui-input admin-panel__packages-input admin-panel__number-input"
+              type="number"
+              [(ngModel)]="newPackageExFee"
+              min="0"
+              step="0.0001"
+            />
+          </label>
+          <button
+            type="button"
+            class="ui-btn"
+            [disabled]="savingPackage()"
+            (click)="submitNewPackage()"
+          >
+            {{ (savingPackage() ? 'ADMIN.PACKAGE_CREATING' : 'ADMIN.PACKAGE_CREATE') | t }}
+          </button>
+        </div>
+        @if (loadingPackages()) {
+          <p class="admin-panel__empty">{{ 'ACCOUNT_CREATE.LOADING_PACKAGES' | t }}</p>
+        } @else if (accountPackages().length === 0) {
+          <p class="admin-panel__empty">{{ 'ADMIN.NO_PACKAGES' | t }}</p>
+        } @else {
+          <table class="admin-panel__table admin-panel__detail-table">
+            <thead>
+              <tr>
+                <th>{{ 'ADMIN.COL_PACKAGE_ID' | t }}</th>
+                <th>{{ 'ADMIN.PACKAGE_NAME' | t }}</th>
+                <th>{{ 'ACCOUNT_CREATE.ACCOUNT_TYPE' | t }}</th>
+                <th>{{ 'ACCOUNT_CREATE.CURRENCY' | t }}</th>
+                <th>{{ 'ACCOUNT_CREATE.MONTHLY_PRICE' | t }}</th>
+                <th>{{ 'ACCOUNT_CREATE.TRANSACTION_FEE' | t }}</th>
+                <th>{{ 'ACCOUNT_CREATE.EXCHANGE_FEE' | t }}</th>
+                <th>{{ 'ADMIN.COL_PACKAGE_ACTIVE' | t }}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of accountPackages(); track p.id) {
+                <tr [class.admin-panel__package-row--inactive]="p.active === false">
+                  <td>{{ p.id }}</td>
+                  <td>{{ p.name }}</td>
+                  <td>{{ p.type }}</td>
+                  <td>{{ p.currency }}</td>
+                  <td>{{ p.monthlyPrice }}</td>
+                  <td>{{ p.transactionFee }}</td>
+                  <td>{{ p.exchangeFee }}</td>
+                  <td>
+                    @if (p.active !== false) {
+                      <span class="admin-panel__pkg-badge admin-panel__pkg-badge--on">{{ 'ADMIN.PACKAGE_STATUS_ACTIVE' | t }}</span>
+                    } @else {
+                      <span class="admin-panel__pkg-badge admin-panel__pkg-badge--off">{{ 'ADMIN.PACKAGE_STATUS_INACTIVE' | t }}</span>
+                    }
+                  </td>
+                  <td class="admin-panel__actions">
+                    @if (p.active !== false) {
+                      <button type="button" class="ui-btn ui-btn--compact ui-btn--ghost" (click)="setPackageActive(p, false)">
+                        {{ 'ADMIN.PACKAGE_DEACTIVATE' | t }}
+                      </button>
+                    } @else {
+                      <button type="button" class="ui-btn ui-btn--compact" (click)="setPackageActive(p, true)">
+                        {{ 'ADMIN.PACKAGE_ACTIVATE' | t }}
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+    }
+  </section>
+</div>

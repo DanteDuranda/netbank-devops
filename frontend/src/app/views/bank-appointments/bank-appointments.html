@@ -1,0 +1,69 @@
+<div class="bank-appointments app-page app-page--wide">
+  <section class="glass-card bank-appointments__card">
+    <h1>{{ "APPOINTMENTS.TITLE" | t }}</h1>
+    <p class="bank-appointments__subtitle">{{ "APPOINTMENTS.DESCRIPTION" | t }}</p>
+
+    <div class="bank-appointments__layout">
+      <div class="bank-appointments__map-wrap">
+        <div #mapEl class="bank-appointments__map"></div>
+      </div>
+
+      <div class="bank-appointments__side">
+        <form class="bank-appointments__form" [formGroup]="bookingForm" (ngSubmit)="book()">
+          <label class="ui-field">
+            {{ "APPOINTMENTS.BRANCH" | t }}
+            <app-custom-dropdown
+              formControlName="branchId"
+              [options]="branchOptions()"
+              [placeholder]="'APPOINTMENTS.BRANCH_PLACEHOLDER' | t">
+            </app-custom-dropdown>
+          </label>
+
+          <label class="ui-field">
+            {{ "APPOINTMENTS.DATETIME" | t }}
+            <input class="ui-input" type="datetime-local" step="3600" formControlName="datetimeLocal">
+            <div class="bank-appointments__hourly-hint">{{ "APPOINTMENTS.HOURLY_HINT" | t }}</div>
+          </label>
+
+          <label class="ui-field">
+            {{ "APPOINTMENTS.TYPE_LABEL" | t }}
+            <app-custom-dropdown
+              formControlName="type"
+              [options]="appointmentTypeOptions()"
+              [placeholder]="'APPOINTMENTS.TYPE_PLACEHOLDER' | t">
+            </app-custom-dropdown>
+          </label>
+
+          <button class="ui-btn" type="submit" [disabled]="!canBook()">
+            {{ "APPOINTMENTS.BOOK" | t }}
+          </button>
+        </form>
+
+        <div class="bank-appointments__list">
+          <h2 class="bank-appointments__list-title">{{ "APPOINTMENTS.MY_APPOINTMENTS" | t }}</h2>
+
+          <div class="bank-appointments__empty" *ngIf="appointments().length === 0">
+            {{ "APPOINTMENTS.EMPTY" | t }}
+          </div>
+
+          <div class="bank-appointments__items" *ngIf="appointments().length > 0">
+            <div class="bank-appointments__item" *ngFor="let a of appointments()">
+              <div class="bank-appointments__item-main">
+                <div class="bank-appointments__item-when">{{ formatWhen(a.datetimeLocal) }}</div>
+                <div class="bank-appointments__item-type">{{ formatType(a.type) }}</div>
+                <div class="bank-appointments__item-where">
+                  <div class="bank-appointments__item-branch">{{ a.branchName }}</div>
+                  <div class="bank-appointments__item-address">{{ a.branchAddress }}</div>
+                </div>
+              </div>
+              <button class="ui-btn ui-btn--compact ui-btn--ghost" type="button" (click)="remove(a.id)">
+                {{ "APPOINTMENTS.CANCEL" | t }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+

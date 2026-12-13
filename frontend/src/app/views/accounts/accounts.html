@@ -1,0 +1,31 @@
+<div class="accounts-view app-page app-page--wide">
+  <div class="accounts-view__hero">
+    <div>
+      <h1>{{ "DASHBOARD_CARD.ACCOUNT_TITLE" | t}}</h1>
+      <p>{{ "DASHBOARD_CARD.ACCOUNT_DESCRIPTION" | t}}</p>
+      <button class="accounts-view__create-btn" type="button" (click)="createAccount()">
+        {{ 'ACCOUNTS.CREATE' | t }}
+      </button>
+    </div>
+
+    <div class="accounts-summary">
+      <div class="accounts-summary__label">{{ "ACCOUNTS.ALL_BALANCE" | t }}</div>
+      <div class="accounts-summary__rows">
+        <div *ngFor="let row of currencyBalanceRows()" class="accounts-summary__row">
+          <span class="accounts-summary__currency">{{ row.currency }}</span>
+          <span class="accounts-summary__value">{{ row.formatted }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading()">DUMMY: Betöltés...</div>
+  <div *ngIf="errorMessage()">{{ errorMessage() }}</div>
+
+  <div class="accounts-grid">
+    <app-account-card
+      *ngFor="let account of accounts()"
+      [account]="account">
+    </app-account-card>
+  </div>
+</div>

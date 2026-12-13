@@ -1,0 +1,82 @@
+<section class="create-account app-page">
+  <div class="create-account__card glass-card">
+    <h1>{{ 'ACCOUNT_CREATE.TITLE' | t }}</h1>
+    <p class="create-account__subtitle">{{ 'ACCOUNT_CREATE.SUBTITLE' | t }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="create-account__form">
+      <label class="ui-field create-account__account-type">
+        {{ 'ACCOUNT_CREATE.ACCOUNT_TYPE' | t }}
+        <app-custom-dropdown
+          [options]="accountTypeDropdownOptions"
+          [placeholder]="'ACCOUNT_CREATE.ACCOUNT_TYPE_PLACEHOLDER' | t"
+          formControlName="accountType">
+        </app-custom-dropdown>
+      </label>
+
+      <div class="create-account__error" *ngIf="errorMessage">
+        {{ errorMessage | t }}
+      </div>
+
+      <div class="create-account__error" *ngIf="packageLoadError">
+        {{ packageLoadError | t }}
+      </div>
+
+      <div class="create-account__loading" *ngIf="isLoadingPackages">
+        {{ 'ACCOUNT_CREATE.LOADING_PACKAGES' | t }}
+      </div>
+
+      <div class="create-account__packages" *ngIf="!isLoadingPackages">
+        <label
+          class="package-card"
+          *ngFor="let packageItem of filteredPackages"
+          [class.package-card--selected]="form.value.packageId === packageItem.id">
+          <input type="radio" class="package-card__input" formControlName="packageId" [value]="packageItem.id">
+          <div class="package-card__name">{{ packageItem.name }}</div>
+          <div class="package-card__line">
+            {{ 'ACCOUNT_CREATE.MONTHLY_PRICE' | t }}: {{ packageItem.monthlyPrice }} {{ packageItem.currency }}
+          </div>
+          <div class="package-card__line">
+            {{ 'ACCOUNT_CREATE.TRANSACTION_FEE' | t }}: {{ packageItem.transactionFee }}%
+          </div>
+          <div class="package-card__line">
+            {{ 'ACCOUNT_CREATE.EXCHANGE_FEE' | t }}: {{ packageItem.exchangeFee }}%
+          </div>
+        </label>
+      </div>
+
+      <div class="create-account__error" *ngIf="form.get('packageId')?.touched && form.get('packageId')?.invalid">
+        {{ 'ACCOUNT_CREATE.ERROR.SELECT_PACKAGE' | t }}
+      </div>
+
+      <label class="ui-field">
+        {{ 'ACCOUNT_CREATE.CURRENCY' | t }}
+        <app-custom-dropdown
+          [options]="currencyOptions"
+          [placeholder]="'ACCOUNT_CREATE.CURRENCY_PLACEHOLDER' | t"
+          formControlName="currency">
+        </app-custom-dropdown>
+      </label>
+
+      <div class="create-account__error" *ngIf="form.get('currency')?.touched && form.get('currency')?.invalid">
+        {{ 'ACCOUNT_CREATE.ERROR.INVALID_CURRENCY' | t }}
+      </div>
+
+      <label class="ui-field">
+        {{ 'ACCOUNT_CREATE.ACCOUNT_NAME' | t }}
+        <input class="ui-input" formControlName="accountName" [placeholder]="'ACCOUNT_CREATE.ACCOUNT_NAME_PLACEHOLDER' | t">
+      </label>
+
+      <div class="create-account__error" *ngIf="form.get('accountName')?.touched && form.get('accountName')?.invalid">
+        {{ 'ACCOUNT_CREATE.ERROR.INVALID_NAME' | t }}
+      </div>
+
+      <div class="create-account__actions">
+        <button class="ui-btn" type="submit" [disabled]="form.invalid || isSubmitting || isLoadingPackages">
+          {{ isSubmitting ? ('ACCOUNT_CREATE.SUBMITTING' | t) : ('ACCOUNT_CREATE.SUBMIT' | t) }}
+        </button>
+        <button class="ui-btn create-account__cancel" type="button" (click)="cancel()">{{ 'GLOBAL.CANCEL' | t }}</button>
+      </div>
+    </form>
+  </div>
+</section>
+

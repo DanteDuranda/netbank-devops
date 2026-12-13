@@ -1,0 +1,118 @@
+.debt-requests {
+  display: grid;
+  gap: 20px;
+  padding-block: 20px 32px;
+  color: #f2f5f7;
+}
+
+.debt-requests__card {
+  padding: 20px;
+}
+
+.debt-requests__subtitle {
+  opacity: 0.8;
+  margin-top: 6px;
+  color: rgba(242, 245, 247, 0.88);
+}
+
+.debt-requests__form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  max-width: 640px;
+}
+
+.debt-requests__row {
+  display: grid;
+  grid-template-columns: 1fr 160px;
+  gap: 10px;
+}
+
+.debt-requests__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.debt-requests__table th,
+.debt-requests__table td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f2f5f7;
+}
+
+.debt-requests__table th {
+  color: rgba(242, 245, 247, 0.92);
+}
+
+.debt-requests .ui-field {
+  color: rgba(242, 245, 247, 0.95);
+}
+
+.debt-requests .ui-input,
+.debt-requests .ui-select,
+.debt-requests .ui-textarea {
+  color: #f2f5f7;
+}
+
+.debt-requests .ui-input::placeholder,
+.debt-requests .ui-textarea::placeholder {
+  color: rgba(242, 245, 247, 0.62);
+}
+
+/* Remove number spinners from amount input */
+.debt-requests .ui-input[type="number"]::-webkit-outer-spin-button,
+.debt-requests .ui-input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.debt-requests .ui-input[type="number"] {
+  appearance: textfield;
+}
+
+.debt-requests__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.debt-requests__status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.debt-requests__status--accepted {
+  background: rgba(0, 130, 114, 0.22);
+  border-color: rgba(0, 130, 114, 0.46);
+  color: #b8fff3;
+}
+
+.debt-requests__status--declined {
+  background: rgba(215, 55, 55, 0.24);
+  border-color: rgba(215, 55, 55, 0.5);
+  color: #ffd0d0;
+}
+
+.debt-requests__status--pending {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f2f5f7;
+}
+
+@media (max-width: 700px) {
+  .debt-requests__row {
+    grid-template-columns: 1fr;
+  }
+
+  .debt-requests__actions {
+    flex-wrap: wrap;
+  }
+}

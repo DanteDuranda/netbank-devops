@@ -1,0 +1,34 @@
+<div class="dashboard-cards-container app-page app-page--wide">
+  <app-dashboardcard
+    [title]="'DASHBOARD_CARD.ACCOUNT_TITLE' | t"
+    [subtitle]="'DASHBOARD_CARD.ACCOUNT_DESCRIPTION' | t"
+    tileClass="tile-teal"
+    cornerIconSvg="assets/icons/bank_icon.svg"
+    bgImage="assets/bg/accounts_1.svg"
+    navigateTo="/accounts">
+  </app-dashboardcard>
+  <app-dashboardcard
+    [title]="'DASHBOARD_CARD.SAVINGS_TITLE' | t"
+    [subtitle]="'DASHBOARD_CARD.SAVINGS_DESCRIPTION' | t"
+    tileClass="tile-green"
+    cornerIconSvg="assets/icons/savings_icon.svg"
+    bgImage="assets/bg/chart_1.svg"
+    navigateTo="/statistics">
+  </app-dashboardcard>
+  <app-dashboardcard
+    [title]="'DASHBOARD_CARD.DEBT_REQUEST_TITLE' | t"
+    [subtitle]="'DASHBOARD_CARD.DEBT_REQUEST_DESCRIPTION' | t"
+    tileClass="tile-purple"
+    cornerIconSvg="assets/icons/transfer_icon.svg"
+    bgImage="assets/bg/money_2.svg"
+    navigateTo="/debt-requests">
+  </app-dashboardcard>
+  <app-dashboardcard
+    [title]="'DASHBOARD_CARD.CARDS_TITLE' | t"
+    [subtitle]="'DASHBOARD_CARD.CARDS_DESCRIPTION' | t"
+    tileClass="tile-blue"
+    cornerIconSvg="assets/icons/bank_icon.svg"
+    bgImage="assets/bg/credit_card_1.svg"
+    navigateTo="/appointments">
+  </app-dashboardcard>
+</div>

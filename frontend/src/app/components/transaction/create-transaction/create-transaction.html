@@ -1,0 +1,77 @@
+﻿<div class="create-transaction">
+  <div class="create-transaction__header">
+    <h3>{{ "TRANSACTION.CREATE_TRANSFER" | t }}</h3>
+    <button class="close-btn" type="button" (click)="close()">x</button>
+  </div>
+  <div *ngIf="isLoadingAccounts()" class="create-transaction__loading">{{ "TRANSACTION.LOADING_ACCOUNTS" | t }}</div>
+  <form *ngIf="!isLoadingAccounts()" [formGroup]="transferForm" (ngSubmit)="submit()" class="create-transaction__form">
+    <label class="ui-field">
+      {{ "TRANSACTION.FROM" | t }}
+      <app-custom-dropdown
+        formControlName="fromAccountId"
+        [options]="fromAccountDropdownOptions()"
+        [placeholder]="'TRANSACTION.FROM_ACCOUNT_PLACEHOLDER' | t">
+      </app-custom-dropdown>
+    </label>
+    <p *ngIf="savingsSourceSelected() && !savingsAccountDetailsMode" class="create-transaction__hint">
+      {{ "TRANSACTION.SAVINGS_OWN_ACCOUNTS_HINT" | t }}
+    </p>
+    <label class="ui-field">
+      {{ "TRANSACTION.TO" | t }}
+      <app-custom-dropdown
+        *ngIf="savingsAccountDetailsMode"
+        formControlName="toAccountId"
+        [options]="toAccountDropdownOptions()"
+        [placeholder]="'TRANSACTION.TO_ACCOUNT_DROPDOWN_PLACEHOLDER' | t">
+      </app-custom-dropdown>
+      <input
+        *ngIf="!savingsAccountDetailsMode"
+        class="ui-input"
+        formControlName="toAccountId">
+    </label>
+    <label class="ui-field" *ngIf="!savingsAccountDetailsMode">
+      {{ "TRANSACTION.RECIPIENT_NAME" | t }}
+      <input
+        class="ui-input"
+        formControlName="recipientName"
+        maxlength="50"
+        [placeholder]="'TRANSACTION.RECIPIENT_NAME_PLACEHOLDER' | t">
+    </label>
+    <label class="ui-field">
+      {{ "TRANSACTION.AMOUNT" | t }}
+      <div class="amount-field">
+        <input class="ui-input amount-field__input" type="number" formControlName="value">
+        <span class="amount-field__currency">
+      {{ selectedFromAccount()?.currency }}
+    </span>
+      </div>
+    </label>
+    <label class="ui-field">
+      {{ "TRANSACTION.DESCRIPTION" | t }}
+      <textarea
+        *ngIf="!savingsAccountDetailsMode"
+        class="ui-textarea"
+        formControlName="description"
+        rows="2"
+        maxlength="255"
+        [placeholder]="'TRANSACTION.DESCRIPTION_PLACEHOLDER' | t"></textarea>
+      <textarea
+        *ngIf="savingsAccountDetailsMode"
+        class="ui-textarea create-transaction__description-default"
+        formControlName="description"
+        rows="2"
+        maxlength="255"
+        readonly></textarea>
+    </label>
+    <label class="create-transaction__save-contact" *ngIf="!savingsAccountDetailsMode">
+      <input type="checkbox" formControlName="saveContact">
+      {{ "TRANSACTION.SAVE_CONTACT" | t }}
+    </label>
+    <div class="create-transaction__actions">
+      <button class="feature-btn ui-btn" type="submit" [disabled]="!canSubmit()">
+        {{ isSubmitting() ? ("TRANSACTION.AFTER_SUBMIT" | t) : ("TRANSACTION.SUBMIT" | t) }}
+      </button>
+      <button class="feature-btn feature-btn--secondary ui-btn" type="button" (click)="close()">{{"GLOBAL.CANCEL" | t}}</button>
+    </div>
+  </form>
+</div>

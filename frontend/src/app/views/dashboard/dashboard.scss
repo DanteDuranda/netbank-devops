@@ -1,0 +1,25 @@
+.dashboard-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: clamp(12px, 1.6vw, 20px);
+  padding-block: clamp(16px, 3vw, 40px);
+}
+
+/* Keep the same base rule, but give desktop enough room for 4 tiles. */
+.dashboard-cards-container.app-page--wide {
+  width: min(100%, 1560px);
+  padding-inline: 12px;
+}
+
+@media (min-width: 1080px) {
+  .dashboard-cards-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-cards-container {
+    grid-template-columns: 1fr;
+  }
+}

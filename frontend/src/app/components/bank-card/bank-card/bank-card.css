@@ -1,0 +1,160 @@
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover {
+  opacity: 0.8;
+}
+
+.bank-card-wrapper {
+  width: 340px;
+  height: 210px;
+  perspective: 1000px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bank-card-wrapper:hover {
+  transform: scale(1.05);
+}
+
+.bank-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s ease;
+  transform-style: preserve-3d;
+}
+
+.bank-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.bank-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 24px;
+  border-radius: 24px;
+  color: white;
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.35), transparent 32%),
+    linear-gradient(135deg, #151515, #343434 45%, #111);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backface-visibility: hidden;
+}
+
+.bank-card--back {
+  transform: rotateY(180deg);
+  justify-content: flex-start;
+  gap: 22px;
+}
+
+.bank-card__shine {
+  position: absolute;
+  inset: -80px auto auto -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.bank-card__top,
+.bank-card__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.bank-card__brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bank-card__type {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.bank-card__chip {
+  width: 52px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #d6b45f, #f5df9a, #aa7c2d);
+  position: relative;
+  z-index: 1;
+}
+
+.bank-card__number {
+  position: relative;
+  z-index: 1;
+  font-size: 1.35rem;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+.bank-card__number--back {
+  margin-top: 8px;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+}
+
+.bank-card__label {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 4px;
+}
+
+.bank-card__value {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bank-card__magnetic-strip {
+  height: 44px;
+  margin: 4px -24px 0;
+  background: #050505;
+}
+
+.bank-card__signature-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.bank-card__signature {
+  flex: 1;
+  height: 38px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(
+    45deg,
+    #f2f2f2,
+    #f2f2f2 6px,
+    #dddddd 6px,
+    #dddddd 12px
+  );
+}
+
+.bank-card__cvv {
+  min-width: 54px;
+  padding: 8px;
+  border-radius: 6px;
+  color: #111;
+  background: white;
+  text-align: center;
+  font-weight: 700;
+}
+
+

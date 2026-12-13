@@ -1,0 +1,207 @@
+<div *ngIf="isLoading()">Loading...</div>
+
+<div class="account-view" *ngIf="account() as acc">
+  <div class="account-view__card">
+
+    <div class="account-view__topbar">
+      <h1 class="account-view__main-title">{{ acc.name }}</h1>
+      <span class="account-view__status" [ngClass]="statusClass">
+        {{ statusLabel }}
+      </span>
+    </div>
+
+    <div class="account-view__header">
+      <div>
+        <div class="account-view__title">{{ typeLabel | t }}</div>
+        <div class="account-view__subtitle">{{ acc.currency }}</div>
+      </div>
+    </div>
+
+    <div class="account-view__section">
+      <div class="account-view__balance">
+        <span class="label">{{ "ACCOUNT_CARD.BALANCE" | t }}</span>
+        <span class="amount">{{ formatBalance(acc.balance, acc.currency) }}</span>
+      </div>
+    </div>
+
+    <div class="account-view__section">
+      <div class="account-view__row">
+        <span class="label">{{ "ACCOUNT_CARD.NUMBER" | t }}</span>
+        <span class="value">{{ acc.accountNumber | accountNumber }}</span>
+      </div>
+
+      <div class="account-view__row" *ngIf="accountPackage() || acc.packageName">
+        <span class="label">{{ 'ACCOUNT_CARD.PACKAGE' | t }}</span>
+        <span class="value">{{ accountPackage()?.name ?? acc.packageName }}</span>
+      </div>
+
+      <div class="account-view__row" *ngIf="accountPackage()?.monthlyPrice != null || acc.monthlyFee != null">
+        <span class="label">{{ 'ACCOUNT_CARD.MONTHLY_FEE' | t }}</span>
+        <span class="value">{{ accountPackage()?.monthlyPrice ?? acc.monthlyFee }} {{ acc.currency }}</span>
+      </div>
+
+      <div class="account-view__row" *ngIf="accountPackage()?.transactionFee != null || acc.transactionFee != null">
+        <span class="label">{{ 'ACCOUNT_CARD.TRANSACTION_FEE' | t }}</span>
+        <span class="value">{{ accountPackage()?.transactionFee ?? acc.transactionFee }}%</span>
+      </div>
+
+      <div class="account-view__row" *ngIf="accountPackage()?.exchangeFee != null || acc.exchangeFee != null">
+        <span class="label">{{ 'ACCOUNT_CARD.EXCHANGE_FEE' | t }}</span>
+        <span class="value">{{ accountPackage()?.exchangeFee ?? acc.exchangeFee }}%</span>
+      </div>
+
+      <div class="account-view__row">
+        <span class="label">IBAN</span>
+        <span class="value">{{ acc.iban }}</span>
+      </div>
+
+      <div class="account-view__row">
+        <span class="label">{{ "ACCOUNT_CARD.CURRENCY" | t }}</span>
+        <span class="value">{{ acc.currency }}</span>
+      </div>
+
+      <div class="account-view__row">
+        <span class="label">{{ "ACCOUNT_DETAILS.CREATED_AT" | t }}</span>
+        <span class="value">{{ acc.createdAt | date:'mediumDate' }}</span>
+      </div>
+    </div>
+
+    <div class="account-view__features">
+      <button
+        class="feature-btn"
+        type="button"
+        [disabled]="account()?.status === 'INACTIVE'"
+        (click)="toggleTransferForm()">
+        {{ "ACCOUNT_DETAILS.TRANSFER" | t }}
+      </button>
+
+      <button
+        class="feature-btn"
+        type="button"
+        (click)="toggleMoneyFlow()">
+        {{ "ACCOUNT_DETAILS.MONEY_FLOW" | t }}
+      </button>
+
+      <button
+        *ngIf="!isSavingsAccount(acc)"
+        class="feature-btn"
+        type="button"
+        [disabled]="account()?.status === 'INACTIVE'"
+        (click)="toggleCards()">
+        {{ 'ACCOUNT_CARD.CARDS' | t }}
+      </button>
+
+      <button
+        class="feature-btn feature-btn--delete"
+        type="button"
+        [disabled]="account()?.status === 'INACTIVE'"
+        (click)="deactivateAccount()">
+        {{ "ACCOUNT_DETAILS.DELETE" | t }}
+      </button>
+    </div>
+
+    <div id="transferPanel" *ngIf="showTransferForm()">
+      <app-create-transaction
+        [preselectedFromAccountId]="currentAccountNumber"
+        [savingsAccountDetailsMode]="isSavingsAccount(acc)"
+        (transactionCreated)="handleTransactionCreated()"
+        (cancelled)="closeTransferForm()">
+      </app-create-transaction>
+    </div>
+
+    <div id="cardsPanel" class="account-view__cards" *ngIf="showCards()">
+      <h3 class="account-view__section-title">{{ 'ACCOUNT_CARD.CARDS' | t }}</h3>
+
+      <div *ngIf="isLoadingCards()" class="transactions-loading">
+        Loading cards...
+      </div>
+
+      <div *ngIf="!isLoadingCards() && cards().length === 0" class="transactions-empty">
+        {{ 'ACCOUNT_CARD.NO_CARDS' | t }}
+      </div>
+
+      <div *ngIf="!isLoadingCards() && cards().length > 0" class="cards-grid">
+        <app-bank-card
+          *ngFor="let card of cards()"
+          [card]="card">
+        </app-bank-card>
+      </div>
+
+      <div *ngIf="isCardLimitReached" class="cards-limit-warning">
+        {{ 'ACCOUNT_CARD.MAX_CARDS_REACHED' | t }}
+      </div>
+
+      <app-create-bank-card
+        *ngIf="!isCardLimitReached && account()?.accountNumber"
+        [accountNumber]="currentAccountNumber ?? 0"
+        (cardCreated)="handleCardCreated()">
+      </app-create-bank-card>
+    </div>
+
+    <div id="transactionsPanel" class="account-view__transactions" *ngIf="showTransactions()">
+      <div *ngIf="isLoadingTransactions()" class="transactions-loading">
+        Loading transactions...
+      </div>
+
+      <div *ngIf="!isLoadingTransactions() && transactions().length === 0" class="transactions-empty">
+        {{ "ACCOUNT_DETAILS.WARNING.NO_TRANCASTIONC_FOUND" | t }}
+      </div>
+
+      <div
+        *ngIf="!isLoadingTransactions() && transactions().length > 0"
+        class="transactions-list"
+        [class.has-fees]="hasOutgoing()">
+
+        <div class="transactions-list__header">
+          <span class="header-col header-col--date">Date</span>
+          <span class="header-col header-col--direction">Type</span>
+          <span class="header-col header-col--from">From</span>
+          <span class="header-col header-col--to">To</span>
+          <span class="header-col header-col--description">Description</span>
+          <span class="header-col header-col--txFee">Tx Fee</span>
+          <span class="header-col header-col--convFee">Conv Fee</span>
+          <span class="header-col header-col--amount">Amount</span>
+        </div>
+
+        <div class="transaction-row" *ngFor="let tx of transactions()">
+          <span class="transaction-col transaction-col--date">
+            {{ tx.date | date:'short' }}
+          </span>
+
+          <span
+            class="transaction-col transaction-col--direction"
+            [ngClass]="'direction-' + tx.direction.toLowerCase()">
+            {{ tx.direction }}
+          </span>
+
+          <span class="transaction-col transaction-col--from">
+            {{ tx.fromAccountName }}
+          </span>
+
+          <span class="transaction-col transaction-col--to">
+            {{ tx.toAccountId | accountNumber }}
+          </span>
+
+          <span
+            class="transaction-col transaction-col--description"
+            [title]="tx.description || '-'">
+            {{ tx.description || '-' }}
+          </span>
+
+          <span class="transaction-col transaction-col--txFee">
+            {{ tx.direction === 'OUT' ? formatBalance(tx.transactionFee, tx.currency) : '-' }}
+          </span>
+
+          <span class="transaction-col transaction-col--convFee">
+            {{ tx.direction === 'OUT' && tx.conversionFee ? formatBalance(tx.conversionFee, tx.currency) : '-' }}
+          </span>
+
+          <span class="transaction-col transaction-col--amount">
+            {{ formatBalance(tx.value, tx.currency) }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

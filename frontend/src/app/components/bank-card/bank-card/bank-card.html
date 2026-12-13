@@ -1,0 +1,44 @@
+<div class="bank-card-wrapper" (click)="toggleFlip()">
+  <div class="bank-card-inner" [class.is-flipped]="flipped">
+
+    <div class="bank-card bank-card--front">
+      <div class="bank-card__shine"></div>
+
+      <div class="bank-card__top">
+        <span class="bank-card__brand">{{ card.cardBrand }}</span>
+        <span class="bank-card__type">{{ card.cardType }}</span>
+      </div>
+
+      <div class="bank-card__chip"></div>
+
+      <div class="bank-card__number clickable" (click)="toggleNumber($event)">
+        {{ formatCardNumber(showFullNumber ? card.cardNumber : card.cardNumberMasked) }}
+      </div>
+
+      <div class="bank-card__bottom">
+        <div>
+          <span class="bank-card__label">Card holder</span>
+          <span class="bank-card__value">{{ card.cardName }}</span>
+        </div>
+
+        <div>
+          <span class="bank-card__label">Expires</span>
+          <span class="bank-card__value">
+            {{ card.expirationDate | date:'MM/yy' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bank-card bank-card--back">
+      <div class="bank-card__magnetic-strip"></div>
+      <div class="bank-card__signature-row">
+        <div class="bank-card__signature"></div>
+        <div class="bank-card__cvv">
+          {{ card.securityCode ?? '***' }}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

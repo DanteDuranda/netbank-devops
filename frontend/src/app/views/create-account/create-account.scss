@@ -1,0 +1,109 @@
+.create-account {
+  min-height: calc(100vh - 64px);
+  padding-block: clamp(18px, 4vw, 42px);
+  color: white;
+}
+
+.create-account__card {
+  width: min(100%, 940px);
+  margin-inline: auto;
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.create-account h1 {
+  margin: 0;
+}
+
+.create-account__subtitle {
+  margin: 8px 0 20px;
+  opacity: 0.8;
+}
+
+.create-account__form {
+  display: grid;
+  gap: 14px;
+}
+
+.create-account__account-type {
+  margin-bottom: 4px;
+}
+
+.create-account__packages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.package-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  text-align: left;
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.package-card__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.package-card:hover {
+  border-color: rgba(0, 130, 114, 0.45);
+  background: rgba(0, 130, 114, 0.14);
+}
+
+.package-card--selected {
+  border-color: rgba(0, 130, 114, 0.8);
+  background: rgba(0, 130, 114, 0.2);
+}
+
+.package-card__name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.package-card__line {
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+.create-account__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.create-account__cancel {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.create-account__error {
+  color: #ffb9b9;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 920px) {
+  .create-account__packages {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .create-account__packages {
+	grid-template-columns: 1fr;
+  }
+
+  .create-account__actions .ui-btn {
+	width: 100%;
+  }
+}
+

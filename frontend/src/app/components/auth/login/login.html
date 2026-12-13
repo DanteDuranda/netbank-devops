@@ -1,0 +1,28 @@
+<div class="register-container app-page">
+  <h2>{{ 'LOGIN.TITLE' | t }}</h2>
+  @if (infoMessage()) {
+    <div class="info-box glass-card">{{ infoMessage()! | t }}</div>
+  }
+  <form class="ui-form glass-card" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+    <div class="ui-field">
+      <label>{{ 'LOGIN.EMAIL' | t }}</label>
+      <input class="ui-input" type="email" formControlName="email">
+    </div>
+
+    <div class="ui-field">
+      <label>{{ 'LOGIN.PASSWORD' | t }}</label>
+      <input class="ui-input" type="password" formControlName="password">
+    </div>
+
+    @if (errorMessage()) {
+      <div class="error-box">
+        {{ errorMessage()! | t }}
+      </div>
+    }
+
+    <button class="ui-btn" type="submit" [disabled]="loginForm.invalid">
+      {{ 'LOGIN.BUTTON' | t }}
+    </button>
+  </form>
+</div>

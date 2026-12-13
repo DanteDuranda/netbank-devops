@@ -1,0 +1,148 @@
+@import 'leaflet/dist/leaflet.css';
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100%;
+
+  background: radial-gradient(
+    circle at 50% 50%,
+    #302b63,
+    #24243e,
+    #0f0c29
+  );
+
+  background-size: 400% 400%;
+  animation: gradientMove 24s ease infinite;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ui-border: rgba(255, 255, 255, 0.18);
+  --ui-border-focus: rgba(0, 130, 114, 0.65);
+  --ui-bg: rgba(255, 255, 255, 0.08);
+  --ui-bg-strong: rgba(255, 255, 255, 0.12);
+  --ui-text: #ffffff;
+  --ui-card-max: 960px;
+}
+
+.app-page {
+  width: min(100%, var(--ui-card-max));
+  margin-inline: auto;
+  padding-inline: clamp(12px, 3vw, 32px);
+}
+
+.app-page--wide {
+  width: min(100%, 1400px);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--ui-border);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.ui-form {
+  width: min(100%, 440px);
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 28px);
+}
+
+.ui-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.ui-input,
+.ui-select,
+.ui-textarea {
+  width: min(100%, 28rem);
+  border-radius: 10px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  padding: 10px 12px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.ui-input:focus,
+.ui-select:focus,
+.ui-textarea:focus {
+  outline: none;
+  border-color: var(--ui-border-focus);
+  box-shadow: 0 0 0 3px rgba(0, 130, 114, 0.2);
+  background: var(--ui-bg-strong);
+}
+
+.ui-select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #d9fff9 50%),
+    linear-gradient(135deg, #d9fff9 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 3px),
+    calc(100% - 12px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  line-height: 1.2;
+  padding-block: 11px;
+  padding-right: 36px;
+}
+
+.ui-select option {
+  color: #101010;
+}
+
+.ui-btn {
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  background: rgba(0, 130, 114, 0.22);
+  color: #eafffb;
+  font-weight: 600;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ui-btn:hover:not(:disabled) {
+  background: rgba(0, 130, 114, 0.35);
+  border-color: rgba(0, 130, 114, 0.5);
+}
+
+.ui-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .app-page {
+    padding-inline: 12px;
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+

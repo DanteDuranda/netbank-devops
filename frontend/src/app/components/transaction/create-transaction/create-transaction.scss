@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  margin-top: 20px;
+}
+
+.create-transaction {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: clamp(12px, 2vw, 20px);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.create-transaction__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.close-btn {
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  color: white;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.create-transaction__loading {
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+.create-transaction__description-default {
+  opacity: 0.92;
+  cursor: default;
+}
+
+.create-transaction__hint {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  background: rgba(0, 130, 114, 0.12);
+  border: 1px solid rgba(0, 130, 114, 0.28);
+}
+
+.create-transaction__form {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 560px);
+}
+
+.create-transaction label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.create-transaction label.create-transaction__save-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  width: fit-content;
+}
+
+.create-transaction__save-contact input[type="checkbox"] {
+  margin: 0;
+}
+
+.create-transaction__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.feature-btn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.feature-btn:hover:not(:disabled) {
+  background: rgba(0, 130, 114, 0.2);
+  border-color: rgba(0, 130, 114, 0.35);
+}
+
+.feature-btn--secondary {
+  background: rgba(255, 255, 255, 0.12);
+}
+.amount-field {
+  position: relative;
+  width: min(100%, 14rem);
+}
+
+.amount-field__input {
+  width: 100%;
+  padding-right: 44px;
+  box-sizing: border-box;
+}
+
+/* Chrome, Safari, Edge */
+.amount-field__input::-webkit-outer-spin-button,
+.amount-field__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+.amount-field__input[type="number"] {
+  appearance: textfield;
+}
+
+.amount-field__currency {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.75;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .create-transaction__actions .feature-btn {
+    width: 100%;
+  }
+}
+
+

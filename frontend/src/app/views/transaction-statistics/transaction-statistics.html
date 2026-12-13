@@ -1,0 +1,107 @@
+<div class="statistics-page app-page app-page--wide">
+  <section class="statistics-hero">
+	<div class="statistics-hero__copy">
+	  <p class="statistics-hero__eyebrow">{{ 'DASHBOARD_CARD.SAVINGS_TITLE' | t }}</p>
+	  <h1>{{ 'STATISTICS.TITLE' | t }}</h1>
+	  <p class="statistics-hero__description">
+		{{ 'STATISTICS.DESCRIPTION' | t }}
+	  </p>
+	</div>
+
+	<div class="statistics-hero__summary" *ngIf="chartModel() as model">
+	  <div class="summary-card summary-card--incoming">
+		<span>{{ 'STATISTICS.TOTAL_INCOMING' | t }}</span>
+		<strong>{{ formatMoney(model.totalIncoming) }}</strong>
+	  </div>
+	  <div class="summary-card summary-card--outgoing">
+		<span>{{ 'STATISTICS.TOTAL_OUTGOING' | t }}</span>
+		<strong>{{ formatMoney(model.totalOutgoing) }}</strong>
+	  </div>
+	  <div
+	    class="summary-card summary-card--net"
+	    [attr.title]="'STATISTICS.NET_TOOLTIP' | t"
+	  >
+		<span>{{ 'STATISTICS.NET' | t }}</span>
+		<strong>{{ formatMoney(model.net) }}</strong>
+	  </div>
+	</div>
+  </section>
+
+  <section class="statistics-filters">
+	<div class="filter-block">
+	  <label class="filter-block__label">{{ 'STATISTICS.ACCOUNT' | t }}</label>
+	  <app-custom-dropdown
+		[options]="accountOptions()"
+		[placeholder]="'STATISTICS.ACCOUNT_PLACEHOLDER' | t"
+		[disabled]="isLoading()"
+		[ngModel]="selectedAccountValue()"
+		(ngModelChange)="onAccountChange($event)">
+	  </app-custom-dropdown>
+	</div>
+
+	<div class="filter-block">
+	  <label class="filter-block__label">{{ 'STATISTICS.PERIOD' | t }}</label>
+	  <div class="period-switch">
+		<button
+		  *ngFor="let period of periods"
+		  type="button"
+		  class="period-switch__button"
+		  [class.period-switch__button--active]="selectedPeriod() === period"
+		  (click)="setPeriod(period)">
+		  {{ ('STATISTICS.' + period) | t }}
+		</button>
+	  </div>
+	</div>
+  </section>
+
+  <section *ngIf="isLoading()" class="statistics-state">
+	{{ 'STATISTICS.LOADING' | t }}
+  </section>
+
+  <section *ngIf="errorMessage()" class="statistics-state statistics-state--error">
+	{{ errorMessage() }}
+  </section>
+
+  <section *ngIf="!isLoading() && !errorMessage()" class="chart-card">
+	<ng-container *ngIf="chartModel() as model">
+	  <div class="chart-card__legend">
+		<span class="legend-item legend-item--incoming">{{ 'STATISTICS.INCOMING' | t }}</span>
+		<span class="legend-item legend-item--outgoing">{{ 'STATISTICS.OUTGOING' | t }}</span>
+	  </div>
+
+	  <div class="chart-card__figure">
+		<canvas #transactionsCanvas class="chart-card__canvas" aria-label="{{ 'STATISTICS.TITLE' | t }}" role="img"></canvas>
+		<div *ngIf="!model.labels.length" class="chart-empty chart-empty--overlay">
+		  {{ 'STATISTICS.NO_DATA' | t }}
+		</div>
+	  </div>
+
+	  <div class="statistics-aggregates" *ngIf="model.aggregates.length">
+		<div class="statistics-aggregates__header">
+		  <div>
+			<h3 class="statistics-aggregates__title">{{ 'STATISTICS.AGGREGATES_TITLE' | t }}</h3>
+		  </div>
+		</div>
+
+		<div class="statistics-aggregates__list" [class.statistics-aggregates__list--has-values]="model.aggregates.length > 0">
+		  <div class="statistics-aggregates__row statistics-aggregates__row--header">
+			<span class="statistics-aggregates__cell statistics-aggregates__cell--date">{{ 'STATISTICS.DATE' | t }}</span>
+			<span class="statistics-aggregates__cell statistics-aggregates__cell--incoming">{{ 'STATISTICS.INCOMING' | t }}</span>
+			<span class="statistics-aggregates__cell statistics-aggregates__cell--outgoing">{{ 'STATISTICS.OUTGOING' | t }}</span>
+			<span class="statistics-aggregates__cell statistics-aggregates__cell--net">{{ 'STATISTICS.NET_COLUMN' | t }}</span>
+		  </div>
+
+		  <div class="statistics-aggregates__row" *ngFor="let a of model.aggregates">
+			<span class="statistics-aggregates__cell statistics-aggregates__cell--date" [attr.data-label]="'STATISTICS.DATE' | t">{{ a.date | date: 'yyyy-MM-dd' }}</span>
+			<span class="statistics-aggregates__cell statistics-aggregates__cell--incoming" [attr.data-label]="'STATISTICS.INCOMING' | t">{{ formatMoney(a.incoming) }}</span>
+			<span class="statistics-aggregates__cell statistics-aggregates__cell--outgoing" [attr.data-label]="'STATISTICS.OUTGOING' | t">{{ formatMoney(a.outgoing) }}</span>
+			<span class="statistics-aggregates__cell statistics-aggregates__cell--net" [attr.data-label]="'STATISTICS.NET_COLUMN' | t">{{ formatMoney(a.net) }}</span>
+		  </div>
+		</div>
+	  </div>
+	</ng-container>
+  </section>
+</div>
+
+
+

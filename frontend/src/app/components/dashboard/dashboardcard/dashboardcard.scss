@@ -1,0 +1,150 @@
+.card-main-container {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+
+  min-height: 260px;
+  width: 100%;
+  padding: 25px;
+  box-sizing: border-box;
+
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+
+  .corner-icon {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    opacity: 0.9;
+  }
+
+  .tile-icon {
+    font-size: 2rem;
+    margin-bottom: 18px;
+    line-height: 1;
+  }
+
+  .tile-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .tile-subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+
+  &:hover {
+    transform: scale(1.01);
+    opacity: 0.96;
+  }
+}
+
+.tile-white {
+  background: rgba(200, 200, 200, 0.35);
+
+  &:hover {
+    background: rgba(200, 200, 200, 0.48);
+  }
+}
+
+.tile-blue {
+  background: rgba(0, 120, 215, 0.35);
+
+  &:hover {
+    background: rgba(0, 120, 215, 0.48);
+  }
+}
+
+.tile-green {
+  background: rgba(16, 124, 16, 0.35);
+
+  &:hover {
+    background: rgba(16, 124, 16, 0.48);
+  }
+}
+
+.tile-orange {
+  background: rgba(216, 59, 1, 0.35);
+
+  &:hover {
+    background: rgba(216, 59, 1, 0.48);
+  }
+}
+
+.tile-purple {
+  background: rgba(92, 45, 145, 0.35);
+
+  &:hover {
+    background: rgba(92, 45, 145, 0.48);
+  }
+}
+
+.tile-pink {
+  background: rgba(191, 0, 119, 0.35);
+
+  &:hover {
+    background: rgba(191, 0, 119, 0.48);
+  }
+}
+
+.tile-teal {
+  background: rgba(0, 130, 114, 0.35);
+
+  &:hover {
+    background: rgba(0, 130, 114, 0.48);
+  }
+}
+
+.card-bg-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 65%;
+
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+
+  mask-image: linear-gradient(
+      225deg,
+      black 10%,
+      rgba(0,0,0,0.8) 30%,
+      rgba(0,0,0,0.4) 55%,
+      rgba(0,0,0,0.1) 75%,
+      transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+      225deg,
+      black 10%,
+      rgba(0,0,0,0.8) 30%,
+      rgba(0,0,0,0.4) 55%,
+      rgba(0,0,0,0.1) 75%,
+      transparent 100%
+  );
+}

@@ -1,0 +1,51 @@
+<div class="register-container app-page">
+  <h2>{{ 'REGISTER.TITLE' | t }}</h2>
+  <form class="ui-form glass-card" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+    <div class="ui-field">
+      <label>{{ 'REGISTER.USERNAME' | t }}</label>
+      <input class="ui-input" type="text" formControlName="username">
+    </div>
+
+    <div class="name-row">
+      <div class="ui-field">
+        <label>{{ 'REGISTER.SURNAME' | t }}</label>
+        <input class="ui-input" type="text" formControlName="surName">
+      </div>
+      <div class="ui-field">
+        <label>{{ 'REGISTER.FORENAME' | t }}</label>
+        <input class="ui-input" type="text" formControlName="foreName">
+      </div>
+    </div>
+
+    <div class="ui-field">
+      <label>{{ 'REGISTER.EMAIL' | t }}</label>
+      <input class="ui-input" type="email" formControlName="email">
+    </div>
+
+    <div class="ui-field">
+      <label>{{ 'REGISTER.PHONE' | t }}</label>
+      <input class="ui-input" type="text" formControlName="phoneNumber" placeholder="+36...">
+    </div>
+
+    <div class="ui-field">
+      <label>{{ 'REGISTER.PASSWORD' | t }}</label>
+      <input class="ui-input" type="password" formControlName="password">
+    </div>
+
+    <div class="ui-field">
+      <label>{{ 'REGISTER.PASSWORD' | t }}</label>
+      <input class="ui-input" type="password" formControlName="passwordAgain">
+    </div>
+
+    @if (errorMessage()) {
+      <div class="error-box">
+        {{ errorMessage() | t:'\n' }}
+      </div>
+    }
+
+    <button class="ui-btn" type="submit" [disabled]="registerForm.invalid || submitted">
+      {{ 'REGISTER.BUTTON' | t }}
+    </button>
+  </form>
+</div>

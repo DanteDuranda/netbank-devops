@@ -1,0 +1,53 @@
+<div class="create-bank-card">
+  <div class="create-bank-card__header">
+    <h3>{{ 'ACCOUNT_CARD.CREATE_TITLE' | t }}</h3>
+  </div>
+
+  <div class="create-bank-card__error" *ngIf="errorMessage()">
+    {{ errorMessage() | t }}
+  </div>
+
+  <div class="create-bank-card__success" *ngIf="createdCard() as card">
+    <div class="create-bank-card__success-title">{{ 'ACCOUNT_CARD.CREATED_SUCCESS' | t }}</div>
+    <div class="create-bank-card__success-grid">
+      <div><span class="label">{{ 'ACCOUNT_CARD.NAME' | t }}</span> {{ card.cardName }}</div>
+      <div><span class="label">{{ 'ACCOUNT_CARD.BRAND' | t }}</span> {{ card.cardBrand }}</div>
+      <div><span class="label">{{ 'ACCOUNT_CARD.TYPE' | t }}</span> {{ card.cardType }}</div>
+      <div><span class="label">{{ 'ACCOUNT_CARD.CARD_NUMBER' | t }}</span> {{ card.cardNumberMasked }}</div>
+      <div><span class="label">{{ 'ACCOUNT_CARD.EXPIRATION_DATE' | t }}</span> {{ card.expirationDate | date:'yyyy-MM' }}</div>
+      <div><span class="label">{{ 'ACCOUNT_CARD.SECURITY_CODE' | t }}</span> {{ card.securityCode ?? '-' }}</div>
+    </div>
+    <button class="ui-btn create-bank-card__ack" type="button" (click)="resetResult()">
+      {{ 'ACCOUNT_CARD.OK' | t }}
+    </button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="create-bank-card__form">
+    <label class="ui-field">
+      {{ 'ACCOUNT_CARD.BRAND' | t }}
+      <select class="ui-select" formControlName="brand">
+        <option *ngFor="let brand of brandOptions" [value]="brand">{{ brand }}</option>
+      </select>
+    </label>
+
+    <label class="ui-field">
+      {{ 'ACCOUNT_CARD.TYPE' | t }}
+      <select class="ui-select" formControlName="cardType">
+        <option *ngFor="let cardType of typeOptions" [value]="cardType">{{ cardType }}</option>
+      </select>
+    </label>
+
+    <label class="ui-field">
+      {{ 'ACCOUNT_CARD.NAME' | t }}
+      <input class="ui-input" formControlName="cardName" [placeholder]="'ACCOUNT_CARD.NAME_PLACEHOLDER' | t">
+    </label>
+
+    <div class="create-bank-card__actions">
+      <button class="ui-btn" type="submit" [disabled]="form.invalid || isSubmitting()">
+        {{ isSubmitting() ? ('ACCOUNT_CARD.CREATING' | t) : ('ACCOUNT_CARD.CREATE' | t) }}
+      </button>
+    </div>
+  </form>
+</div>
+
+
