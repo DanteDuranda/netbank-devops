@@ -287,7 +287,9 @@ def compose() -> None:
     network = "netbank-e2e_default"
     build_e2e()
     try:
-        run(*command, "up", "--build", "--detach", "--wait", **options)
+        # Külön lépés, hogy építési hibánál a napló vége is látszódjon.
+        run("docker", "compose", "--progress", "plain", *command[4:], "build", **options, quiet=True)
+        run(*command, "up", "--detach", "--wait", **options)
         e2e(target, network)
         log("Az árfolyam-szolgáltató leáll")
         run(*command, "stop", "rates", **options)
@@ -761,8 +763,11 @@ def rotate() -> None:
             stdin=_pipe(sql),
         )
         # Az induló példány beállítja az admin és a kitalált ügyfelek új jelszavát is.
+        old = out("kubectl", "get", "pods", "-n", ns, "-l", "app=backend", "-o", "name").split()
         kubectl("rollout", "restart", "deployment/backend", "-n", ns)
         kubectl("rollout", "status", "deployment/backend", "-n", ns, "--timeout=240s")
+        # A leálló példány még pár másodpercig kiszolgál, de az új kulccsal aláírt tokent elutasítja.
+        kubectl("wait", "--for=delete", *old, "-n", ns, "--timeout=90s")
         e2e(bank(env), "kind")
     kubectl("rollout", "restart", "deployment/grafana", "-n", "monitoring")
     log("ROTATE OK")

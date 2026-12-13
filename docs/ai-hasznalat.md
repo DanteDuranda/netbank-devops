@@ -24,6 +24,7 @@ lecserélendők. A mostani rendszer titkait a labor helyben generálja.
 | Izolációs próba: az `nc` sikertelensége „tiltásnak” számítana. | A kiírt válasz üres volt, így egy elgépelt gépnév is tiltásnak látszott volna. | Részletes kimenet; csak az időtúllépés fogadható el, és egy engedélyezett út a kontroll. |
 | Utalási SLI a dashboardon: minden próba zöld, a mutató 100%. | A képen 100% állt, pedig a próba épp elutasított egy devizás utalást. A számláló az első hibánál 1-gyel jött létre, ezért a Prometheus nem látott növekedést. | A számlálók 0-val indulnak (`TransferMetricsTest`), a próba pedig ellenőrzi a mutatót. |
 | Visszaállítás `git revert` után, az Argo CD-re várva. A próba átment. | A kiírt idő 199 mp volt: a szinkron a hibás példány türelmi idejét várta ki. | A rollback megszakítja az elakadt szinkront: 19–22 mp. |
+| A `sh dev rotate` kész, a leírás is megvan hozzá. | Az első valódi futtatás elbukott: a még leálló, régi JWT-kulcsú példány 403-mal elutasította az új tokent. | A parancs megvárja, amíg a régi példányok eltűnnek; utána mindkét környezetben átment. |
 | Generált Angular-tesztek az eredeti projektben. | Futtatáskor kiderült, hogy le sem fordulnak. | Viselkedést ellenőrző tesztek (lejárt belépés, ismétlési kulcs). |
 | Feltételeztem, hogy a magyar és az angol szövegek teljesek. | Az új kulcs-összevető teszt hiányzó angol, egy külön összevetés pedig nem létező hibaüzenet-kulcsokat talált. | Pótolva; a két nyelv egyezését teszt őrzi. |
 
