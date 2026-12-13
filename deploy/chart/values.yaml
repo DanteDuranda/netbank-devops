@@ -1,0 +1,43 @@
+# Közös alapértékek. A környezeti eltérés: deploy/envs/<környezet>/values.yaml,
+# a kiadott verzió: deploy/envs/<környezet>/release.yaml (ezt csak a kiadás írja).
+image:
+  version: ""
+  backend: "" # <repository>@sha256:<digest>
+  frontend: ""
+
+backend:
+  replicas: 2
+  resources:
+    requests: {cpu: 100m, memory: 384Mi}
+    limits: {cpu: "2", memory: 640Mi}
+
+frontend:
+  replicas: 2
+  nodePort: null
+  resources:
+    requests: {cpu: 10m, memory: 16Mi}
+    limits: {cpu: 200m, memory: 64Mi}
+
+# Kitalált ügyfelek, amelyekkel a próbák dolgoznak. Éles rendszerben false lenne.
+demoData: false
+
+rates:
+  # true: rögzített árfolyamú helyettesítő. false: valódi szolgáltató, a "rates" Secretben lévő kulccsal.
+  stub: true
+  replicas: 1
+  image: nginxinc/nginx-unprivileged:alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
+  url: https://v6.exchangerate-api.com
+  refreshInterval: 30m
+  maxAge: 12h
+
+database:
+  image: postgres:18-alpine@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58
+  storage: 1Gi
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: "1", memory: 384Mi}
+
+backup:
+  schedule: "*/30 * * * *"
+  keep: 48
+  storage: 1Gi

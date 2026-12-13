@@ -1,0 +1,104 @@
+# Futtatás: sh dev check (promtool test rules)
+rule_files: [rules.yml]
+evaluation_interval: 10s
+fuzzy_compare: true
+
+tests:
+  - name: két példány eltérő forgalma a kérésszámmal súlyozódik
+    interval: 10s
+    input_series:
+      - {series: 'http_server_requests_seconds_count{namespace="p",pod="a",uri="/api/transactions",status="200"}', values: '0+30x60'}
+      - {series: 'http_server_requests_seconds_count{namespace="p",pod="b",uri="/api/transactions",status="503"}', values: '0+10x60'}
+      - {series: 'http_server_requests_seconds_count{namespace="p",pod="b",uri="/readyz",status="503"}', values: '0+90x60'}
+    promql_expr_test:
+      - {expr: 'netbank:http_error_ratio:rate5m', eval_time: 10m, exp_samples: [{labels: 'netbank:http_error_ratio:rate5m{namespace="p"}', value: 0.25}]}
+      - {expr: 'netbank:http_requests:rate5m', eval_time: 10m, exp_samples: [{labels: 'netbank:http_requests:rate5m{namespace="p"}', value: 4}]}
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: ApiErrorBudgetFastBurn
+        exp_alerts:
+          - exp_labels: {namespace: p, severity: critical}
+            exp_annotations: {summary: "p: gyorsan fogy a hibakeret (25% hibaarány)", runbook: docs/uzemeltetes.md#api-hibak}
+
+  - name: hibátlan forgalomnál 0 a hibaarány és nincs riasztás
+    interval: 10s
+    input_series:
+      - {series: 'http_server_requests_seconds_count{namespace="p",uri="/api/transactions",status="200"}', values: '0+30x60'}
+    promql_expr_test:
+      - {expr: 'netbank:http_error_ratio:rate5m', eval_time: 10m, exp_samples: [{labels: 'netbank:http_error_ratio:rate5m{namespace="p"}', value: 0}]}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: ApiErrorBudgetFastBurn, exp_alerts: []}
+
+  - name: forgalom nélkül nem jelenik meg kitalált hibaarány
+    interval: 10s
+    input_series:
+      - {series: 'http_server_requests_seconds_count{namespace="p",uri="/api/transactions",status="200"}', values: '5x60'}
+    promql_expr_test:
+      - {expr: 'netbank:http_error_ratio:rate5m >= 0', eval_time: 10m, exp_samples: []}
+
+  - name: az ügyfél hibája nem rontja az utalási SLI-t, az árfolyamhiány igen
+    interval: 10s
+    input_series:
+      - {series: 'netbank_transfers_total{namespace="p",result="ok"}', values: '0+6x60'}
+      - {series: 'netbank_transfers_total{namespace="p",result="rejected"}', values: '0+2x60'}
+      - {series: 'netbank_transfers_total{namespace="p",result="rate_unavailable"}', values: '0+2x60'}
+    promql_expr_test:
+      - {expr: 'netbank:transfer_good_ratio:rate1h', eval_time: 10m, exp_samples: [{labels: 'netbank:transfer_good_ratio:rate1h{namespace="p"}', value: 0.8}]}
+
+  - name: az árfolyam előbb öregszik, majd elavul; a teljesen hiányzó árfolyam azonnal riaszt
+    interval: 10s
+    input_series:
+      - {series: 'netbank_exchange_rate_age_seconds{namespace="p",pod="a"}', values: '0+10x60'}
+      - {series: 'netbank_exchange_rate_max_age_seconds{namespace="p",pod="a"}', values: '120x60'}
+      - {series: 'netbank_exchange_rate_age_seconds{namespace="q",pod="a"}', values: 'Infx60'}
+      - {series: 'netbank_exchange_rate_max_age_seconds{namespace="q",pod="a"}', values: '120x60'}
+    alert_rule_test:
+      - eval_time: 90s
+        alertname: ExchangeRatesAging
+        exp_alerts:
+          - exp_labels: {namespace: p, severity: warning}
+            exp_annotations: {summary: "p: nem frissül az árfolyam, a türelmi idő fele letelt", runbook: docs/uzemeltetes.md#elavult-arfolyam}
+          - exp_labels: {namespace: q, severity: warning}
+            exp_annotations: {summary: "q: nem frissül az árfolyam, a türelmi idő fele letelt", runbook: docs/uzemeltetes.md#elavult-arfolyam}
+      - eval_time: 90s
+        alertname: ExchangeRatesStale
+        exp_alerts:
+          - exp_labels: {namespace: q, severity: critical}
+            exp_annotations: {summary: "q: nincs friss árfolyam, a devizás utalások elutasítva", runbook: docs/uzemeltetes.md#elavult-arfolyam}
+      - eval_time: 3m
+        alertname: ExchangeRatesStale
+        exp_alerts:
+          - exp_labels: {namespace: p, severity: critical}
+            exp_annotations: {summary: "p: nincs friss árfolyam, a devizás utalások elutasítva", runbook: docs/uzemeltetes.md#elavult-arfolyam}
+          - exp_labels: {namespace: q, severity: critical}
+            exp_annotations: {summary: "q: nincs friss árfolyam, a devizás utalások elutasítva", runbook: docs/uzemeltetes.md#elavult-arfolyam}
+
+  - name: az adatbázis csak akkor áll, ha egyetlen példány sem éri el
+    interval: 10s
+    input_series:
+      - {series: 'netbank_database_up{namespace="p",pod="a"}', values: '0x60'}
+      - {series: 'netbank_database_up{namespace="p",pod="b"}', values: '1x20 0x40'}
+    alert_rule_test:
+      - {eval_time: 3m, alertname: DatabaseDown, exp_alerts: []}
+      - eval_time: 5m
+        alertname: DatabaseDown
+        exp_alerts:
+          - exp_labels: {namespace: p, severity: critical}
+            exp_annotations: {summary: "p: egyik backend-példány sem éri el az adatbázist", runbook: docs/uzemeltetes.md#adatbazis}
+
+  - name: eltűnt példányt a várt példányszám jelez, akkor is, ha egy sem maradt
+    interval: 10s
+    input_series:
+      - {series: 'kube_deployment_spec_replicas{namespace="p",deployment="backend"}', values: '2x60'}
+      - {series: 'kube_deployment_spec_replicas{namespace="q",deployment="backend"}', values: '1x60'}
+      - {series: 'kube_deployment_spec_replicas{namespace="r",deployment="backend"}', values: '1x60'}
+      - {series: 'up{job="netbank",namespace="p",pod="a"}', values: '1x60'}
+      - {series: 'up{job="netbank",namespace="r",pod="a"}', values: '1x60'}
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: TelemetryMissing
+        exp_alerts:
+          - exp_labels: {namespace: p, severity: warning}
+            exp_annotations: {summary: "p: nem minden példány metrikája érhető el", runbook: docs/uzemeltetes.md#hianyzo-metrikak}
+          - exp_labels: {namespace: q, severity: warning}
+            exp_annotations: {summary: "q: nem minden példány metrikája érhető el", runbook: docs/uzemeltetes.md#hianyzo-metrikak}

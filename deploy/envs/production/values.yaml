@@ -1,0 +1,4 @@
+backend: {replicas: 2}
+frontend: {replicas: 2, nodePort: 30081}
+# A laborban itt is kellenek a próbákhoz kitalált ügyfelek.
+demoData: true

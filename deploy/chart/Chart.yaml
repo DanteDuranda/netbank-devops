@@ -1,0 +1,5 @@
+apiVersion: v2
+name: netbank
+description: Netbank felület, API, adatbázis és mentés egy környezethez
+type: application
+version: 1.0.0

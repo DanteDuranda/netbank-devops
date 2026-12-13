@@ -1,0 +1,76 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  labels: {{- include "netbank.labels" . | nindent 4 }}
+spec:
+  selector: {app: backend}
+  ports: [{name: http, port: 8080, targetPort: http}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  labels: {{- include "netbank.labels" . | nindent 4 }}
+  annotations: {argocd.argoproj.io/sync-wave: "2"}
+spec:
+  replicas: {{ .Values.backend.replicas }}
+  revisionHistoryLimit: 3
+  progressDeadlineSeconds: 180
+  strategy:
+    # Egy régi példány sem áll le, amíg az új nem kész: hibás kiadás nem okoz kiesést.
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector: {matchLabels: {app: backend}}
+  template:
+    metadata:
+      labels: {app: backend, db-client: "true"}
+    spec:
+      {{- include "netbank.podSecurity" 10001 | nindent 6 }}
+      terminationGracePeriodSeconds: 40
+      containers:
+        - name: backend
+          image: {{ include "netbank.image" (dict "root" . "name" "backend") }}
+          {{- include "netbank.containerSecurity" . | nindent 10 }}
+          env:
+            - {name: APP_VERSION, value: {{ .Values.image.version | quote }}}
+            - {name: DB_HOST, value: db}
+            {{- include "netbank.secretEnv" (dict "env" "DB_PASSWORD" "secret" "database" "key" "password") | nindent 12 }}
+            {{- range $env, $key := dict "JWT_ACCESS_SECRET" "jwt-access" "JWT_REFRESH_SECRET" "jwt-refresh" "ADMIN_PASSWORD" "admin-password" }}
+            {{- include "netbank.secretEnv" (dict "env" $env "secret" "app" "key" $key) | nindent 12 }}
+            {{- end }}
+            {{- if .Values.demoData }}
+            {{- include "netbank.secretEnv" (dict "env" "DEMO_PASSWORD" "secret" "app" "key" "demo-password") | nindent 12 }}
+            - {name: FLYWAY_LOCATIONS, value: "classpath:db/migration,classpath:db/demo"}
+            {{- end }}
+            - {name: RATES_URL, value: {{ .Values.rates.stub | ternary "http://rates:8080" .Values.rates.url | quote }}}
+            - {name: RATES_REFRESH_INTERVAL, value: {{ .Values.rates.refreshInterval | quote }}}
+            - {name: RATES_MAX_AGE, value: {{ .Values.rates.maxAge | quote }}}
+            {{- if not .Values.rates.stub }}
+            {{- include "netbank.secretEnv" (dict "env" "RATES_API_KEY" "secret" "rates" "key" "api-key") | nindent 12 }}
+            {{- end }}
+          ports:
+            - {name: http, containerPort: 8080}
+            - {name: metrics, containerPort: 8081}
+          startupProbe:
+            httpGet: {path: /livez, port: http}
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 3
+            timeoutSeconds: 3
+            failureThreshold: 2
+          # A livez nem nézi az adatbázist: annak kiesésén nem segítene a backend újraindítása.
+          livenessProbe:
+            httpGet: {path: /livez, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 3
+          lifecycle:
+            # A Service végpontlistájának frissüléséig még kiszolgálja az érkező kéréseket.
+            preStop: {sleep: {seconds: 5}}
+          resources: {{- toYaml .Values.backend.resources | nindent 12 }}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {sizeLimit: 64Mi}}]
+{{- if gt (int .Values.backend.replicas) 1 }}
+{{ include "netbank.budget" (dict "name" "backend") }}
+{{- end }}

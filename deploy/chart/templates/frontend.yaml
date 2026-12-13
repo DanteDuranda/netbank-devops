@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  labels: {{- include "netbank.labels" . | nindent 4 }}
+spec:
+  type: {{ if .Values.frontend.nodePort }}NodePort{{ else }}ClusterIP{{ end }}
+  selector: {app: frontend}
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      {{- with .Values.frontend.nodePort }}
+      nodePort: {{ . }}
+      {{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  labels: {{- include "netbank.labels" . | nindent 4 }}
+  # A backend után: az új felület ne hívjon még nem létező végpontot.
+  annotations: {argocd.argoproj.io/sync-wave: "3"}
+spec:
+  replicas: {{ .Values.frontend.replicas }}
+  revisionHistoryLimit: 3
+  progressDeadlineSeconds: 120
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector: {matchLabels: {app: frontend}}
+  template:
+    metadata:
+      labels: {app: frontend}
+    spec:
+      {{- include "netbank.podSecurity" 101 | nindent 6 }}
+      containers:
+        - name: frontend
+          image: {{ include "netbank.image" (dict "root" . "name" "frontend") }}
+          {{- include "netbank.containerSecurity" . | nindent 10 }}
+          env:
+            # Az nginx névfeloldója nem használ keresési tartományt, ezért teljes név kell.
+            - {name: BACKEND_HOST, value: "backend.{{ .Release.Namespace }}.svc.cluster.local"}
+          ports: [{name: http, containerPort: 8080}]
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          lifecycle:
+            preStop: {sleep: {seconds: 5}}
+          resources: {{- toYaml .Values.frontend.resources | nindent 12 }}
+          volumeMounts:
+            - {name: config, mountPath: /etc/nginx/conf.d}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        # Ide írja az induló konténer a sablonból készült beállítást.
+        - {name: config, emptyDir: {}}
+        - {name: tmp, emptyDir: {}}
+{{- if gt (int .Values.frontend.replicas) 1 }}
+{{ include "netbank.budget" (dict "name" "frontend") }}
+{{- end }}

@@ -1,0 +1,68 @@
+{{- define "netbank.policy" }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .name }}
+  labels: {{- include "netbank.labels" . | nindent 4 }}
+{{- end }}
+{{- define "netbank.dns" -}}
+- to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}}]
+  ports: [{port: 53, protocol: UDP}, {port: 53, protocol: TCP}]
+{{- end }}
+# Alapból minden tiltott a névtérben; alább csak a ténylegesen használt utak nyílnak meg.
+{{- include "netbank.policy" (dict "name" "default-deny") }}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+{{- include "netbank.policy" (dict "name" "database-from-clients") }}
+spec:
+  podSelector: {matchLabels: {app: db}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {db-client: "true"}}}]
+      ports: [{port: 5432}]
+{{- include "netbank.policy" (dict "name" "clients-to-database") }}
+spec:
+  podSelector: {matchLabels: {db-client: "true"}}
+  policyTypes: [Egress]
+  egress:
+    - to: [{podSelector: {matchLabels: {app: db}}}]
+      ports: [{port: 5432}]
+    {{- include "netbank.dns" . | nindent 4 }}
+{{- include "netbank.policy" (dict "name" "frontend") }}
+spec:
+  podSelector: {matchLabels: {app: frontend}}
+  policyTypes: [Ingress, Egress]
+  ingress: [{ports: [{port: 8080}]}]
+  egress:
+    - to: [{podSelector: {matchLabels: {app: backend}}}]
+      ports: [{port: 8080}]
+    {{- include "netbank.dns" . | nindent 4 }}
+{{- include "netbank.policy" (dict "name" "backend") }}
+spec:
+  podSelector: {matchLabels: {app: backend}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: frontend}}}]
+      ports: [{port: 8080}]
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: monitoring}}}]
+      ports: [{port: 8081}]
+  egress:
+    {{- if .Values.rates.stub }}
+    - to: [{podSelector: {matchLabels: {app: rates}}}]
+      ports: [{port: 8080}]
+    {{- else }}
+    # A valódi szolgáltató címe változhat, ezért csak a port szűkíthető; a belső hálózat tiltott marad.
+    - to: [{ipBlock: {cidr: 0.0.0.0/0, except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16]}}]
+      ports: [{port: 443}]
+    {{- end }}
+{{- if .Values.rates.stub }}
+{{- include "netbank.policy" (dict "name" "rates") }}
+spec:
+  podSelector: {matchLabels: {app: rates}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: backend}}}]
+      ports: [{port: 8080}]
+{{- end }}

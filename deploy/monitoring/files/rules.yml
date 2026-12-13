@@ -1,0 +1,112 @@
+# SLO-k (30 napos célérték, indoklás: docs/megfigyelhetoseg.md):
+#   elérhetőség  99,5% - az /api/* kérések nem adnak 5xx választ
+#   késleltetés  95%   - az /api/* kérések 300 ms-on belül elkészülnek
+#   utalás       99%   - az utalást nem árfolyamhiány miatt utasítjuk el
+groups:
+  - name: sli
+    rules:
+      - record: netbank:http_requests:rate5m
+        expr: sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*"}[5m]))
+      # Az "or ... * 0" ág miatt hiba nélkül 0 az arány; forgalom nélkül viszont 0/0 = NaN marad.
+      - record: netbank:http_error_ratio:rate5m
+        expr: |
+          (
+            sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*",status=~"5.."}[5m]))
+            or sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*"}[5m])) * 0
+          ) / sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*"}[5m]))
+      - record: netbank:http_error_ratio:rate30m
+        expr: |
+          (
+            sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*",status=~"5.."}[30m]))
+            or sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*"}[30m])) * 0
+          ) / sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*"}[30m]))
+      - record: netbank:http_error_ratio:rate1h
+        expr: |
+          (
+            sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*",status=~"5.."}[1h]))
+            or sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*"}[1h])) * 0
+          ) / sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*"}[1h]))
+      - record: netbank:http_error_ratio:rate6h
+        expr: |
+          (
+            sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*",status=~"5.."}[6h]))
+            or sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*"}[6h])) * 0
+          ) / sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*"}[6h]))
+      - record: netbank:http_fast_ratio:rate5m
+        expr: |
+          sum by (namespace) (rate(http_server_requests_seconds_bucket{uri=~"/api/.*",le="0.3"}[5m]))
+            / sum by (namespace) (rate(http_server_requests_seconds_count{uri=~"/api/.*"}[5m]))
+      - record: netbank:http_latency_seconds:p95_5m
+        expr: |
+          histogram_quantile(0.95, sum by (namespace, le)
+            (rate(http_server_requests_seconds_bucket{uri=~"/api/.*"}[5m])))
+      - record: netbank:transfer_good_ratio:rate1h
+        expr: |
+          1 - (
+            sum by (namespace) (rate(netbank_transfers_total{result="rate_unavailable"}[1h]))
+            or sum by (namespace) (rate(netbank_transfers_total[1h])) * 0
+          ) / sum by (namespace) (rate(netbank_transfers_total[1h]))
+
+  - name: alerts
+    rules:
+      - alert: ApiErrorBudgetFastBurn
+        # 99,5%-os SLO: 0,5% a hibakeret. 14,4x ütemben 1 óra alatt a havi keret 2%-a fogy el.
+        expr: netbank:http_error_ratio:rate5m > 14.4 * 0.005 and netbank:http_error_ratio:rate1h > 14.4 * 0.005
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.namespace }}: gyorsan fogy a hibakeret ({{ $value | humanizePercentage }} hibaarány)"
+          runbook: docs/uzemeltetes.md#api-hibak
+      - alert: ApiErrorBudgetSlowBurn
+        expr: netbank:http_error_ratio:rate30m > 6 * 0.005 and netbank:http_error_ratio:rate6h > 6 * 0.005
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.namespace }}: tartósan fogy a hibakeret ({{ $value | humanizePercentage }} hibaarány)"
+          runbook: docs/uzemeltetes.md#api-hibak
+      - alert: ServiceUnavailable
+        # Ha a kérés el sem jut a backendig, az SLI vak; a kész példányok száma ekkor is jelez.
+        expr: kube_deployment_status_replicas_available{deployment=~"backend|frontend"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.namespace }}: nincs kész {{ $labels.deployment }}-példány"
+          runbook: docs/uzemeltetes.md#api-hibak
+      - alert: DatabaseDown
+        expr: max by (namespace) (netbank_database_up) == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.namespace }}: egyik backend-példány sem éri el az adatbázist"
+          runbook: docs/uzemeltetes.md#adatbazis
+      - alert: ExchangeRatesStale
+        # A kor az adatbázisból jön, ezért minden példány ugyanazt látja. Árfolyam nélkül +Inf, az is riaszt.
+        expr: max by (namespace) (netbank_exchange_rate_age_seconds) > min by (namespace) (netbank_exchange_rate_max_age_seconds)
+        for: 10s
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.namespace }}: nincs friss árfolyam, a devizás utalások elutasítva"
+          runbook: docs/uzemeltetes.md#elavult-arfolyam
+      - alert: ExchangeRatesAging
+        # Előrejelzés: az ügyfél még nem vesz észre semmit, de a türelmi idő fele eltelt.
+        expr: max by (namespace) (netbank_exchange_rate_age_seconds) > 0.5 * min by (namespace) (netbank_exchange_rate_max_age_seconds)
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.namespace }}: nem frissül az árfolyam, a türelmi idő fele letelt"
+          runbook: docs/uzemeltetes.md#elavult-arfolyam
+      - alert: TelemetryMissing
+        # Az eltűnt példányról nem lenne up=0, ezért a várt példányszámhoz mérünk.
+        expr: |
+          sum by (namespace) (kube_deployment_spec_replicas{deployment="backend"})
+            > (sum by (namespace) (up{job="netbank"}) or sum by (namespace) (kube_deployment_spec_replicas) * 0)
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.namespace }}: nem minden példány metrikája érhető el"
+          runbook: docs/uzemeltetes.md#hianyzo-metrikak
+      - alert: BackupTooOld
+        expr: time() - max by (namespace) (kube_cronjob_status_last_successful_time{cronjob="backup"}) > 8 * 3600
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.namespace }}: {{ $value | humanizeDuration }} ideje nincs sikeres ütemezett mentés"
+          runbook: docs/uzemeltetes.md#mentes

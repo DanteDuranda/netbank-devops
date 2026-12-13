@@ -1,0 +1,6 @@
+backend: {replicas: 1}
+frontend: {replicas: 1, nodePort: 30080}
+demoData: true
+# Rövid türelmi idő, hogy az árfolyam-kiesés percek alatt kipróbálható legyen.
+rates: {refreshInterval: 10s, maxAge: 60s}
+backup: {schedule: "0 */6 * * *", keep: 8}

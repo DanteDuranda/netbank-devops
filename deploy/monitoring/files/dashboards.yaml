@@ -1,0 +1,3 @@
+apiVersion: 1
+providers:
+  - {name: netbank, type: file, allowUiUpdates: false, options: {path: /etc/grafana/dashboards}}
