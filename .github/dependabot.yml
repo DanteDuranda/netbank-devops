@@ -1,8 +1,28 @@
-# A digesttel és lockfile-lal rögzített függőségek frissítése ellenőrizhető PR-ként érkezik.
+# A digesttel és lockfile-lal rögzített függőségek frissítése ellenőrizhető PR-ként érkezik, csoportosítva.
+# Főverzió-váltás nem jöhet automatikusan: az Angular csomagjai csak együtt, kézi átállással léptethetők,
+# a Java- és Node-kép verziójának pedig egyeznie kell a projektével.
 version: 2
 updates:
-  - {package-ecosystem: maven, directory: /backend, schedule: {interval: monthly}, open-pull-requests-limit: 1}
-  - {package-ecosystem: npm, directory: /frontend, schedule: {interval: monthly}, open-pull-requests-limit: 1}
-  - {package-ecosystem: docker, directories: [/backend, /frontend, /e2e, /tooling], schedule: {interval: monthly}, open-pull-requests-limit: 1}
-  - {package-ecosystem: github-actions, directory: /, schedule: {interval: monthly}, open-pull-requests-limit: 1}
-  - {package-ecosystem: opentofu, directory: /infra, schedule: {interval: monthly}, open-pull-requests-limit: 1}
+  - package-ecosystem: maven
+    directory: /backend
+    schedule: {interval: monthly}
+    groups: {backend: {patterns: ["*"]}}
+    ignore: [{dependency-name: "*", update-types: ["version-update:semver-major"]}]
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: {interval: monthly}
+    groups: {frontend: {patterns: ["*"]}}
+    ignore: [{dependency-name: "*", update-types: ["version-update:semver-major"]}]
+  - package-ecosystem: docker
+    directories: [/backend, /frontend, /e2e, /tooling]
+    schedule: {interval: monthly}
+    groups: {images: {patterns: ["*"]}}
+    ignore: [{dependency-name: "*", update-types: ["version-update:semver-major"]}]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    groups: {actions: {patterns: ["*"]}}
+  - package-ecosystem: opentofu
+    directory: /infra
+    schedule: {interval: monthly}
+    groups: {providers: {patterns: ["*"]}}

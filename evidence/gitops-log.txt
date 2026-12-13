@@ -1,0 +1,10 @@
+8902892 2026-12-13 19:38 Revert "config(staging): árfolyam-szolgáltató leállítása (szándékos hiba)"
+b76a12a 2026-12-13 19:37 config(staging): árfolyam-szolgáltató leállítása (szándékos hiba)
+0967488 2026-12-13 19:36 Revert "release(staging): 1.0.1-hibas"
+c3ffba5 2026-12-13 19:36 release(staging): 1.0.1-hibas
+bf1baf6 2026-12-13 19:35 Revert "promote(production): 1.0.1"
+0a66d2f 2026-12-13 19:34 promote(production): 1.0.1
+11c9312 2026-12-13 19:33 release(staging): 1.0.1
+efcaf7d 2026-12-13 19:29 release(production): első telepítés, 1.0.0-aa99041
+3b15471 2026-12-13 19:29 release(staging): 1.0.0-aa99041
+35617ad 2026-12-13 19:29 sync: deploy/ a(z) aa99041 commitból

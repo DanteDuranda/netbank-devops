@@ -1,0 +1,10 @@
+# sh dev drill all
+# 2026-12-13 19:36 UTC, commit aa99041
+
+[19:36:09Z] === drift: Kézi beavatkozás a klaszterben: az Argo CD visszaállítja a Gitben rögzített állapotot.
+deployment.apps/backend scaled
+[19:36:09Z] példányszám ismét 2 (0.6 mp)
+service "frontend" deleted from netbank-production namespace
+[19:36:11Z] a törölt Service visszaállt (1.6 mp)
+[19:36:11Z] PASS  mindkét eltérés emberi beavatkozás nélkül megszűnt
+[19:36:11Z] DRILL OK: drift

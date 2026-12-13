@@ -15,20 +15,23 @@ Amit szándékosan így számolunk:
 - **Forgalom nélkül nincs érték**, nem pedig 100%. A szabályok ilyenkor `NaN`-t adnak, a dashboard „nincs forgalom”
   feliratot mutat.
 - A példányok kéréseit összegezzük, nem az arányaikat átlagoljuk.
+- Az **utalási számlálók induláskor 0-val jelennek meg**. Enélkül a Prometheus az első hibát nem látta növekedésnek, és
+  a mutató 100%-ot írt. Az általános HTTP-számlálónál ez nem oldható meg, ezért ott egy új példány legelső 5xx válasza
+  kimaradhat az arányból.
 
-Mind a négy viselkedést teszt rögzíti: [rules.test.yml](../deploy/monitoring/files/rules.test.yml).
+A számolási szabályokat teszt rögzíti: [rules.test.yml](../deploy/monitoring/files/rules.test.yml).
 
 ## Mért eredmények
 
 150 mp mesterséges terhelés a productionön, 4 párhuzamos klienssel, minden tizedik kérés utalás. Az aktuális számok:
 [evidence/load.txt](../evidence/load.txt).
 
-![Production terhelés alatt](../evidence/img/dashboard-production.jpg)
+![Production terhelés alatt](../evidence/img/dashboard-production.png)
 
 A staging képén a próbák nyoma látszik: az árfolyam kora a leállított szolgáltató miatt átlépi a megengedett határt,
 és megjelennek az elutasított utalások.
 
-![Staging a próbák alatt](../evidence/img/dashboard-staging.jpg)
+![Staging a próbák alatt](../evidence/img/dashboard-staging.png)
 
 ## Riasztások
 

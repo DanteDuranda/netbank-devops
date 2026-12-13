@@ -248,7 +248,7 @@
     {
       "id": 5,
       "type": "stat",
-      "title": "Árfolyamhiba nélküli utalások (cél: 99%)",
+      "title": "Utalás árfolyamhiba nélkül (cél: 99%)",
       "description": "Az ügyfél hibájából elutasított utalás (pl. nincs fedezet) jó esemény: pontos választ kapott.",
       "datasource": {
         "type": "prometheus",
@@ -1108,7 +1108,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "api"
+              "options": "backend"
             },
             "properties": [
               {
@@ -1123,7 +1123,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "worker"
+              "options": "frontend"
             },
             "properties": [
               {
@@ -1146,6 +1146,21 @@
                 "value": {
                   "mode": "fixed",
                   "fixedColor": "#00a888"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rates"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b4548d"
                 }
               }
             ]

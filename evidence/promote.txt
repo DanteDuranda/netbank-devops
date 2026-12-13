@@ -1,0 +1,31 @@
+# sh dev promote
+# 2026-12-13 19:34 UTC, commit aa99041
+
+[19:34:04Z] előléptetés: 1.0.1; előbb staging ellenőrzése
+============================= test session starts ==============================
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+e2e/test_flows.py::test_expected_version_is_running PASSED               [ 14%]
+e2e/test_flows.py::test_frontend_serves_every_route_with_security_headers PASSED [ 28%]
+e2e/test_flows.py::test_flow_1_registration_approval_and_first_account PASSED [ 42%]
+e2e/test_flows.py::test_flow_2_transfer_with_safe_retry PASSED           [ 57%]
+e2e/test_flows.py::test_flow_3_currency_exchange_within_own_accounts PASSED [ 71%]
+e2e/test_flows.py::test_rejected_transfers_move_no_money PASSED          [ 85%]
+e2e/test_flows.py::test_metrics_are_not_public PASSED                    [100%]
+
+======================= 7 passed, 1 deselected in 1.45s ========================
+[19:34:08Z] állapot-commit 0a66d2f: promote(production): 1.0.1
+[19:34:56Z] production: fut a(z) 1.0.1 (48 mp)
+============================= test session starts ==============================
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+e2e/test_flows.py::test_expected_version_is_running PASSED               [ 14%]
+e2e/test_flows.py::test_frontend_serves_every_route_with_security_headers PASSED [ 28%]
+e2e/test_flows.py::test_flow_1_registration_approval_and_first_account PASSED [ 42%]
+e2e/test_flows.py::test_flow_2_transfer_with_safe_retry PASSED           [ 57%]
+e2e/test_flows.py::test_flow_3_currency_exchange_within_own_accounts PASSED [ 71%]
+e2e/test_flows.py::test_rejected_transfers_move_no_money PASSED          [ 85%]
+e2e/test_flows.py::test_metrics_are_not_public PASSED                    [100%]
+
+======================= 7 passed, 1 deselected in 2.25s ========================
+[19:34:59Z] PROMOTE OK: production = 1.0.1

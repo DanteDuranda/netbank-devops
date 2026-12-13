@@ -2,7 +2,8 @@ FROM maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb
 WORKDIR /app
 COPY pom.xml .
 # Külön rétegben töltődnek le a függőségek, így kódváltozásnál nem kell újra.
-RUN mvn -q -B dependency:go-offline
+# A nyilvános tükör alkalmi hibája ne buktassa el az építést: legfeljebb háromszor próbáljuk.
+RUN for i in 1 2 3; do mvn -q -B dependency:go-offline && exit 0; sleep $((i * 10)); done; exit 1
 COPY src ./src
 
 # A tesztek valódi PostgreSQL-t várnak (compose.test.yaml), ezért nem az építés részei.

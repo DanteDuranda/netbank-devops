@@ -1,0 +1,12 @@
+# sh dev drill all
+# 2026-12-13 19:35 UTC, commit aa99041
+
+[19:35:58Z] === crash: A backend utalások közben SIGKILL-t kap; a kliens ugyanazzal a kulccsal ismétel, pénz nem vész el.
+[19:35:59Z] backend SIGKILL 48/80 kész utalásnál
+[19:36:08Z] a Kubernetes újraindította, 9 mp után ismét kész
+[19:36:09Z] PASS  a leállás valóban utalások közben történt
+[19:36:09Z] PASS  a kliensnek ismételnie kellett (4 utalást)
+[19:36:09Z] PASS  80 kérésből pontosan 80 utalás lett
+[19:36:09Z] PASS  a küldőtől 812.0 Ft ment le, a várt összeg 812.000 Ft
+[19:36:09Z] PASS  a számlatörténetben 80 kimenő utalás van
+[19:36:09Z] DRILL OK: crash

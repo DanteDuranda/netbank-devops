@@ -41,6 +41,9 @@ public class ExchangeRateService {
                 .description("A legrégebben frissült árfolyam kora").register(metrics);
         Gauge.builder("netbank.exchange.rate.max.age.seconds", () -> properties.maxAge().toSeconds())
                 .description("Ennél régebbi árfolyammal nincs átváltás").register(metrics);
+        // Induláskor 0-val jelenjen meg, különben az első hiba nem látszana növekedésként.
+        metrics.counter("netbank.exchange.rate.refresh", "result", "ok");
+        metrics.counter("netbank.exchange.rate.refresh", "result", "failed");
     }
 
     public BigDecimal getConversionRate(String from, String to) {

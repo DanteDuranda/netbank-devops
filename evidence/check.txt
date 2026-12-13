@@ -1,0 +1,68 @@
+# sh dev check
+# 2026-12-13 19:23 UTC, commit aa99041
+
+[19:23:46Z] Python: formázás és lint
+5 files already formatted
+All checks passed!
+[19:23:49Z] Titokkeresés a teljes Git-történetben
+7:23PM INF Unknown SCM platform. Use --platform to include links in findings. host=
+7:23PM INF 10 commits scanned.
+7:23PM INF scanned ~1144033 bytes (1.14 MB) in 3.25s
+7:23PM INF no leaks found
+[19:23:52Z] Helm: renderelés, séma és biztonsági beállítások
+Summary: 19 resources found in 1 file - Valid: 19, Invalid: 0, Errors: 0, Skipped: 0
+Summary: 21 resources found in 1 file - Valid: 21, Invalid: 0, Errors: 0, Skipped: 0
+Summary: 24 resources found in 1 file - Valid: 24, Invalid: 0, Errors: 0, Skipped: 0
+Summary: 4 resources found in 1 file - Valid: 0, Invalid: 0, Errors: 0, Skipped: 4
+
+Report Summary
+
+┌─────────────────┬────────────┬───────────────────┐
+│     Target      │    Type    │ Misconfigurations │
+├─────────────────┼────────────┼───────────────────┤
+│ argocd.yaml     │ kubernetes │         0         │
+├─────────────────┼────────────┼───────────────────┤
+│ monitoring.yaml │ kubernetes │         0         │
+├─────────────────┼────────────┼───────────────────┤
+│ production.yaml │ kubernetes │         0         │
+├─────────────────┼────────────┼───────────────────┤
+│ staging.yaml    │ kubernetes │         0         │
+└─────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+Report Summary
+
+┌────────────┬────────────┬───────────────────┐
+│   Target   │    Type    │ Misconfigurations │
+├────────────┼────────────┼───────────────────┤
+│ Dockerfile │ dockerfile │         0         │
+└────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+Report Summary
+
+┌────────────┬────────────┬───────────────────┐
+│   Target   │    Type    │ Misconfigurations │
+├────────────┼────────────┼───────────────────┤
+│ Dockerfile │ dockerfile │         0         │
+└────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+[19:24:01Z] Prometheus-szabályok és tesztjeik
+Checking prometheus.yml
+ SUCCESS: prometheus.yml is valid prometheus config file syntax
+
+Processing test file: rules.test.yml
+  SUCCESS
+
+[19:24:02Z] OpenTofu és GitHub Actions
+Success! The configuration is valid.
+[19:24:08Z] CHECK OK

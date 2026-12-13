@@ -1,0 +1,37 @@
+# sh dev drill all
+# 2026-12-13 19:36 UTC, commit aa99041
+
+[19:36:11Z] === badrelease: Induláskor összeomló backend kerül ki: a forgalmat a régi szolgálja ki, majd git revert.
+sha256:e59679094f3699295c0508b3db4c67ab664f8bd7a05de2fb72046ac1e2e7ea5a
+localhost:5006/netbank-backend:1.0.1-hibas
+localhost:5006/netbank-frontend:1.0.1-hibas
+[19:36:18Z] állapot-commit c3ffba5: release(staging): 1.0.1-hibas
+[19:36:47Z] a hibás kiadás állapota: ('Synced', 'Progressing')
+NAME                        READY   STATUS             RESTARTS      AGE
+backend-d779465cd-lzxg9     0/1     CrashLoopBackOff   2 (2s ago)    15s
+backend-f66858c46-mn786     1/1     Running            1 (48s ago)   3m3s
+frontend-65dbcd9698-bvjxs   1/1     Running            0             2m54s
+[19:36:47Z] PASS  az ügyfeleket továbbra is a(z) 1.0.1 szolgálja ki
+[19:36:47Z] előléptetés: 1.0.1-hibas; előbb staging ellenőrzése
+[19:36:47Z] előléptetési kísérlet: a staging nem egészséges, az előléptetés elutasítva
+[19:36:47Z] PASS  a hibás verzió nem léptethető elő productionre
+[19:36:47Z] visszavonás: c3ffba5 release(staging): 1.0.1-hibas
+[19:36:47Z] a hibás kiadásra váró szinkron megszakítva
+[19:37:04Z] staging: fut a(z) 1.0.1 (17 mp)
+============================= test session starts ==============================
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+e2e/test_flows.py::test_expected_version_is_running PASSED               [ 14%]
+e2e/test_flows.py::test_frontend_serves_every_route_with_security_headers PASSED [ 28%]
+e2e/test_flows.py::test_flow_1_registration_approval_and_first_account PASSED [ 42%]
+e2e/test_flows.py::test_flow_2_transfer_with_safe_retry PASSED           [ 57%]
+e2e/test_flows.py::test_flow_3_currency_exchange_within_own_accounts PASSED [ 71%]
+e2e/test_flows.py::test_rejected_transfers_move_no_money PASSED          [ 85%]
+e2e/test_flows.py::test_metrics_are_not_public PASSED                    [100%]
+
+======================= 7 passed, 1 deselected in 1.30s ========================
+[19:37:06Z] ROLLBACK OK: staging = 1.0.1
+[19:37:06Z] visszaállás a reverttől a sikeres e2e-próbáig: 19 mp
+[19:37:06Z] kliensoldali válaszok a teljes próba alatt: {'2xx': 480}
+[19:37:06Z] PASS  a hibás kiadás és a visszaállás alatt nem volt hibás válasz
+[19:37:06Z] DRILL OK: badrelease

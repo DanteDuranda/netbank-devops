@@ -1,0 +1,18 @@
+# sh dev drill all
+# 2026-12-13 19:35 UTC, commit aa99041
+
+[19:35:50Z] === isolation: A környezetek elkülönítése a hálózaton és a jogosultságokban.
+[19:35:50Z]   db:5432 → db (10.244.0.19:5432) open
+[19:35:50Z] PASS  staging backend → staging adatbázis: elérhető
+[19:35:54Z]   db-0.db.netbank-production.svc.cluster.local:5432 → nc: db-0.db.netbank-production.svc.cluster.local (10.244.0.20:5432): Operation timed out
+[19:35:54Z] PASS  staging backend → production adatbázis: tiltva
+[19:35:58Z]   1.1.1.1:443 → nc: 1.1.1.1 (1.1.1.1:443): Operation timed out
+[19:35:58Z] PASS  staging backend → internet: tiltva
+[19:35:58Z] PASS  a két környezet mind a tíz titka különböző
+[19:35:58Z] PASS  staging belépési tokenje a(z) production környezetben: 403
+[19:35:58Z] PASS  production belépési tokenje a(z) staging környezetben: 403
+[19:35:58Z] PASS  a backend nem rootként fut (uid=10001(app) gid=10001(app) groups=10001(app))
+[19:35:58Z] PASS  a frontend nem rootként fut (uid=101(nginx) gid=101(nginx) groups=101(nginx))
+[19:35:58Z] PASS  emelt jogú Podot a névtér elutasít
+[19:35:58Z] PASS  a titkok nem szerepelnek az OpenTofu state-ben
+[19:35:58Z] DRILL OK: isolation

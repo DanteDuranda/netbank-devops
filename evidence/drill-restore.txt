@@ -1,0 +1,32 @@
+# sh dev drill all
+# 2026-12-13 19:37 UTC, commit aa99041
+
+[19:37:06Z] === restore: Teljes adatbáziskötet-vesztés, majd visszaállítás a mentésből; RPO és RTO mérése.
+[19:37:06Z] PASS  mentés előtti utalás: 10 Ft
+[19:37:10Z]   backup: mentes kesz: /backup/netbank-20261213T193708Z.dump (37230 bajt)
+[19:37:10Z] BACKUP OK
+[19:37:10Z] PASS  mentés utáni utalás: 20 Ft
+persistentvolumeclaim "data-db-0" deleted from netbank-staging namespace
+[19:37:17Z] a kötet elveszett, üres adatbázis indult (7 mp)
+[19:37:19Z] PASS  séma nélküli adatbázissal a backend nem kész (wget: server returned error: HTTP/1.1 503)
+[19:37:24Z]   restore: visszaallitas innen: /backup/netbank-20261213T193708Z.dump
+[19:37:24Z]   restore: ugyfelek: 32
+[19:37:24Z]   restore: tranzakciok: 301
+[19:37:28Z] RESTORE OK
+[19:37:28Z] RTO (kötetvesztéstől a kész alkalmazásig): 18 mp
+[19:37:28Z] PASS  az egyenleg a mentéskori érték: 89.85 Ft
+[19:37:28Z] PASS  a mentés utáni utalás elveszett: az RPO a mentési időköz
+[19:37:28Z] PASS  az elveszett utalás megismételhető
+============================= test session starts ==============================
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+e2e/test_flows.py::test_expected_version_is_running PASSED               [ 14%]
+e2e/test_flows.py::test_frontend_serves_every_route_with_security_headers PASSED [ 28%]
+e2e/test_flows.py::test_flow_1_registration_approval_and_first_account PASSED [ 42%]
+e2e/test_flows.py::test_flow_2_transfer_with_safe_retry PASSED           [ 57%]
+e2e/test_flows.py::test_flow_3_currency_exchange_within_own_accounts PASSED [ 71%]
+e2e/test_flows.py::test_rejected_transfers_move_no_money PASSED          [ 85%]
+e2e/test_flows.py::test_metrics_are_not_public PASSED                    [100%]
+
+======================= 7 passed, 1 deselected in 1.28s ========================
+[19:37:31Z] DRILL OK: restore

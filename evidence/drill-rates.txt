@@ -1,0 +1,18 @@
+# sh dev drill all
+# 2026-12-13 19:37 UTC, commit aa99041
+
+[19:37:31Z] === rates: Kiesik az árfolyam-szolgáltató: riasztás, korlátozott működés, majd javítás git reverttel.
+[19:37:31Z] PASS  kiindulás: az átváltás működik
+[19:37:31Z] PASS  kiindulás: nincs aktív riasztás
+[19:37:31Z] állapot-commit b76a12a: config(staging): árfolyam-szolgáltató leállítása (szándékos hiba)
+[19:37:48Z] PASS  a tárolt, még friss árfolyammal tovább működik
+[19:38:04Z] ExchangeRatesAging aktív 16 mp-cel a kiesés után
+[19:38:34Z] ExchangeRatesStale aktív 46 mp-cel a kiesés után
+[19:38:34Z] PASS  a devizás utalás elutasítva (503 EXCHANGE_RATE_UNAVAILABLE)
+[19:38:34Z] PASS  az elutasított utalás nem mozgatott pénzt
+[19:38:34Z] PASS  az azonos devizájú utalás közben is működik
+[19:38:34Z] PASS  a backend késznek látszik: ezt a hibát a healthcheck nem mutatja, a riasztás igen
+[19:38:34Z] javítás: git revert
+[19:38:47Z] az átváltás 13 mp-cel a javítás után ismét működik
+[19:38:55Z] PASS  a riasztás megszűnt
+[19:38:55Z] DRILL OK: rates

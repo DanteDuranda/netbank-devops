@@ -1,6 +1,7 @@
 package com.danteduranda.backend.controller;
 
 import com.danteduranda.backend.rates.RateUnavailableException;
+import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.web.bind.annotation.RequestHeader;
 import com.danteduranda.backend.dto.ErrorResponse;
@@ -28,6 +29,13 @@ public class TransactionController {
     public TransactionController(TransactionService transactionService, MeterRegistry metrics) {
         this.transactionService = transactionService;
         this.metrics = metrics;
+        // Induláskor 0-val jelenik meg mindegyik. A csak az első eseménykor, 1-es értékkel létrejövő
+        // számlálónál a Prometheus nem látna növekedést, vagyis épp az első hiba maradna rejtve.
+        List.of("ok", "rejected", "rate_unavailable").forEach(this::transfers);
+    }
+
+    private Counter transfers(String result) {
+        return metrics.counter("netbank.transfers", "result", result);
     }
 
     @PostMapping
@@ -40,7 +48,7 @@ public class TransactionController {
             return ResponseEntity.badRequest().body(new ErrorResponse(ErrorResponse.ErrorCode.GENERIC));
         }
         ResponseEntity<?> response = transfer(authentication.getName(), request, idempotencyKey);
-        metrics.counter("netbank.transfers", "result", resultOf(response.getStatusCode().value())).increment();
+        transfers(resultOf(response.getStatusCode().value())).increment();
         return response;
     }
 

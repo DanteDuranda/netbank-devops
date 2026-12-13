@@ -1,0 +1,18 @@
+# sh dev rollback production
+# 2026-12-13 19:35 UTC, commit aa99041
+
+[19:35:02Z] visszavonás: 0a66d2f promote(production): 1.0.1
+[19:35:42Z] production: fut a(z) 1.0.0-aa99041 (40 mp)
+============================= test session starts ==============================
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+e2e/test_flows.py::test_expected_version_is_running PASSED               [ 14%]
+e2e/test_flows.py::test_frontend_serves_every_route_with_security_headers PASSED [ 28%]
+e2e/test_flows.py::test_flow_1_registration_approval_and_first_account PASSED [ 42%]
+e2e/test_flows.py::test_flow_2_transfer_with_safe_retry PASSED           [ 57%]
+e2e/test_flows.py::test_flow_3_currency_exchange_within_own_accounts PASSED [ 71%]
+e2e/test_flows.py::test_rejected_transfers_move_no_money PASSED          [ 85%]
+e2e/test_flows.py::test_metrics_are_not_public PASSED                    [100%]
+
+======================= 7 passed, 1 deselected in 3.23s ========================
+[19:35:46Z] ROLLBACK OK: production = 1.0.0-aa99041

@@ -1,0 +1,30 @@
+# sh dev compose
+# 2026-12-13 19:25 UTC, commit aa99041
+
+============================= test session starts ==============================
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+e2e/test_flows.py::test_expected_version_is_running PASSED               [ 14%]
+e2e/test_flows.py::test_frontend_serves_every_route_with_security_headers PASSED [ 28%]
+e2e/test_flows.py::test_flow_1_registration_approval_and_first_account PASSED [ 42%]
+e2e/test_flows.py::test_flow_2_transfer_with_safe_retry PASSED           [ 57%]
+e2e/test_flows.py::test_flow_3_currency_exchange_within_own_accounts PASSED [ 71%]
+e2e/test_flows.py::test_rejected_transfers_move_no_money PASSED          [ 85%]
+e2e/test_flows.py::test_metrics_are_not_public PASSED                    [100%]
+
+======================= 7 passed, 1 deselected in 2.90s ========================
+[19:26:08Z] Az árfolyam-szolgáltató leáll
+============================= test session starts ==============================
+collecting ... collected 8 items / 7 deselected / 1 selected
+
+e2e/test_outage.py::test_outage_phase PASSED                             [100%]
+
+======================= 1 passed, 7 deselected in 11.99s =======================
+[19:26:22Z] Az árfolyam-szolgáltató visszatér
+============================= test session starts ==============================
+collecting ... collected 8 items / 7 deselected / 1 selected
+
+e2e/test_outage.py::test_outage_phase PASSED                             [100%]
+
+======================= 1 passed, 7 deselected in 0.38s ========================
+[19:26:26Z] COMPOSE OK

@@ -22,6 +22,8 @@ lecserélendők. A mostani rendszer titkait a labor helyben generálja.
 | Mentőszkript a végén paraméter nélküli `sync` paranccsal. Több futáson át működött. | Az árfolyam-próba közben a kiadás előtti mentés 5 percig állt: a `sync` a gép egy másik, beragadt fájlrendszerére várt. | Csak a saját fájlt írja ki, az átnevezés előtt. |
 | A labor törlése „OK”-t írt ki. | A folyamatlistában a klaszter még futott: a parancs elnyelte a Docker hibáját. | A `sh dev down` hibával áll meg. |
 | Izolációs próba: az `nc` sikertelensége „tiltásnak” számítana. | A kiírt válasz üres volt, így egy elgépelt gépnév is tiltásnak látszott volna. | Részletes kimenet; csak az időtúllépés fogadható el, és egy engedélyezett út a kontroll. |
+| Utalási SLI a dashboardon: minden próba zöld, a mutató 100%. | A képen 100% állt, pedig a próba épp elutasított egy devizás utalást. A számláló az első hibánál 1-gyel jött létre, ezért a Prometheus nem látott növekedést. | A számlálók 0-val indulnak (`TransferMetricsTest`), a próba pedig ellenőrzi a mutatót. |
+| Visszaállítás `git revert` után, az Argo CD-re várva. A próba átment. | A kiírt idő 199 mp volt: a szinkron a hibás példány türelmi idejét várta ki. | A rollback megszakítja az elakadt szinkront: 19–22 mp. |
 | Generált Angular-tesztek az eredeti projektben. | Futtatáskor kiderült, hogy le sem fordulnak. | Viselkedést ellenőrző tesztek (lejárt belépés, ismétlési kulcs). |
 | Feltételeztem, hogy a magyar és az angol szövegek teljesek. | Az új kulcs-összevető teszt hiányzó angol, egy külön összevetés pedig nem létező hibaüzenet-kulcsokat talált. | Pótolva; a két nyelv egyezését teszt őrzi. |
 

@@ -62,6 +62,7 @@ ENVIRONMENTS = {"staging": 30080, "production": 30081}
 PROMETHEUS = f"http://{NODE}:30084"
 DUMMY_IMAGES = ["--set", ",".join(f"image.{c}=x@sha256:{'0' * 64}" for c in COMPONENTS)]
 E2E_IMAGE = "netbank-e2e:test"
+TRANSFER_SLI = "netbank:transfer_good_ratio:rate1h"
 
 evidence_file = None
 
@@ -322,17 +323,9 @@ def build(version: str | None = None) -> str:
             log(f"image építése: netbank-{component}:{version}")
             arguments = ["--build-arg", f"APP_VERSION={version}", "--build-arg", f"VCS_REF={commit}"]
             tag = f"netbank-{component}:{version}"
-            run(
-                "docker",
-                "build",
-                "--quiet",
-                "--target",
-                "runtime",
-                *arguments,
-                "-t",
-                tag,
-                f"{temp}/{component}",
-            )
+            command = ["docker", "build", "--progress", "plain", "--target", "runtime", *arguments, "-t", tag]
+            # Siker esetén nem ír ki semmit, hibánál viszont az építési napló vége látszik.
+            run(*command, f"{temp}/{component}", quiet=True)
     return version
 
 
@@ -846,7 +839,7 @@ def load(env: str, seconds: str = "120") -> None:
         "hibaarány (5 perc), cél < 0,005": "netbank:http_error_ratio:rate5m",
         "300 ms alatti arány (5 perc), cél >= 0,95": "netbank:http_fast_ratio:rate5m",
         "p95 válaszidő mp (5 perc)": "netbank:http_latency_seconds:p95_5m",
-        "árfolyamhiba nélküli utalások (1 óra), cél >= 0,99": "netbank:transfer_good_ratio:rate1h",
+        "árfolyamhiba nélküli utalások (1 óra), cél >= 0,99": TRANSFER_SLI,
     }.items():
         log(f"{name}: {query(expression).get(namespace(env))}")
     log("LOAD OK")
@@ -1100,6 +1093,8 @@ def drill_rates() -> None:
     status, body = customer.transfer("EUR", own, "0.1")
     require(status == 503, f"a devizás utalás elutasítva ({status} {body['code']})")
     require(customer.balance("EUR") == before, "az elutasított utalás nem mozgatott pénzt")
+    good = wait("az SLI követi", lambda: sli if (sli := query(TRANSFER_SLI).get(ns, 1)) < 1 else None, 60, 2)
+    require(good < 1, f"az utalási SLI is mutatja az elutasítást ({good:.1%})")
     require(customer.transfer("HUF", target, "10")[0] == 200, "az azonos devizájú utalás közben is működik")
     require(
         is_ready(env), "a backend késznek látszik: ezt a hibát a healthcheck nem mutatja, a riasztás igen"

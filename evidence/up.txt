@@ -1,0 +1,784 @@
+# sh dev up
+# 2026-12-13 19:28 UTC, commit aa99041
+
+[19:28:36Z] kind-klaszter létrehozása
+Creating cluster "netbank" ...
+ • Ensuring node image (kindest/node:v1.36.4) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.36.4) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 3m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳
+ • Ready after 15s 💚
+Set kubectl context to "kind-netbank"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-netbank --kubeconfig /tmp/kubeconfig
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+[19:29:11Z] elindítva: netbank-registry
+[19:29:15Z] elindítva: netbank-git
+[19:29:23Z] image építése: netbank-backend:1.0.0-aa99041
+sha256:4d75db196035ed9809138a447575977b62a18bcbb0a399e059722f0da7c49dcd
+[19:29:24Z] image építése: netbank-frontend:1.0.0-aa99041
+sha256:4548ca62876c4dea26c649fae53e816baa811b8d60cecb541d97b7cd5abe0451
+[19:29:25Z] netbank-backend:1.0.0-aa99041: SBOM (CycloneDX) és teljes sérülékenységi lista
+[19:29:25Z] SBOM-komponensek száma: 184
+[19:29:25Z] Kapu: javítható HIGH/CRITICAL sérülékenység nem mehet tovább
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────┬────────┬─────────────────┬─────────┐
+│                                Target                                │  Type  │ Vulnerabilities │ Secrets │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ netbank-backend:1.0.0-aa99041 (alpine 3.24.4)                        │ alpine │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/HdrHistogram-2.2.2.jar                              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/HikariCP-7.0.2.jar                                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/angus-activation-2.0.3.jar                          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/antlr4-runtime-4.13.2.jar                           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/aspectjweaver-1.9.27.jar                            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/byte-buddy-1.18.17.jar                              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/checker-qual-3.55.1.jar                             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/classmate-1.7.3.jar                                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/commons-lang3-3.20.0.jar                            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/commons-logging-1.3.6.jar                           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/flyway-core-12.4.0.jar                              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/flyway-database-postgresql-12.4.0.jar               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/hibernate-core-7.4.15.Final.jar                     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/hibernate-models-1.1.2.jar                          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/hibernate-validator-9.1.6.Final.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/istack-commons-runtime-4.1.2.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jackson-annotations-2.21.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jackson-core-2.21.8.jar                             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jackson-core-3.1.8.jar                              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jackson-databind-2.21.8.jar                         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jackson-databind-3.1.8.jar                          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jackson-dataformat-yaml-2.21.8.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jackson-datatype-jsr310-2.21.8.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jakarta.activation-api-2.1.4.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jakarta.annotation-api-3.0.0.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jakarta.inject-api-2.0.1.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jakarta.persistence-api-3.2.0.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jakarta.transaction-api-2.0.1.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jakarta.validation-api-3.1.1.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jakarta.xml.bind-api-4.0.5.jar                      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jaxb-core-4.0.9.jar                                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jaxb-runtime-4.0.9.jar                              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jboss-logging-3.6.3.Final.jar                       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jjwt-api-0.13.0.jar                                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jjwt-impl-0.13.0.jar                                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jjwt-jackson-0.13.0.jar                             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jspecify-1.0.1.jar                                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/jul-to-slf4j-2.0.20.jar                             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/log4j-api-2.25.5.jar                                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/log4j-to-slf4j-2.25.5.jar                           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/logback-classic-1.5.38.jar                          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/logback-core-1.5.38.jar                             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/micrometer-commons-1.17.3.jar                       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/micrometer-core-1.17.3.jar                          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/micrometer-jakarta9-1.17.3.jar                      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/micrometer-observation-1.17.3.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/micrometer-registry-prometheus-1.17.3.jar           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/postgresql-42.7.14.jar                              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/prometheus-metrics-config-1.7.0.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/prometheus-metrics-core-1.7.0.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/prometheus-metrics-exposition-formats-1.7.0.jar     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/prometheus-metrics-exposition-textformats-1.7.0.jar │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/prometheus-metrics-model-1.7.0.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/prometheus-metrics-tracer-common-1.7.0.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/slf4j-api-2.0.20.jar                                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/snakeyaml-2.6.jar                                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-aop-7.0.11.jar                               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-aspects-7.0.11.jar                           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-beans-7.0.11.jar                             │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-4.1.3.jar                               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-actuator-4.1.3.jar                      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-actuator-autoconfigure-4.1.3.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-autoconfigure-4.1.3.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-data-commons-4.1.3.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-data-jpa-4.1.3.jar                      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-flyway-4.1.3.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-health-4.1.3.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-hibernate-4.1.3.jar                     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-http-converter-4.1.3.jar                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-jackson-4.1.3.jar                       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-jarmode-tools-4.1.3.jar                 │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-jdbc-4.1.3.jar                          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-jpa-4.1.3.jar                           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-micrometer-metrics-4.1.3.jar            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-micrometer-observation-4.1.3.jar        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-persistence-4.1.3.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-security-4.1.3.jar                      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-servlet-4.1.3.jar                       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-sql-4.1.3.jar                           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-tomcat-4.1.3.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-transaction-4.1.3.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-validation-4.1.3.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-web-server-4.1.3.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-boot-webmvc-4.1.3.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-context-7.0.11.jar                           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-core-7.0.11.jar                              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-data-commons-4.1.3.jar                       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-data-jpa-4.1.3.jar                           │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-expression-7.0.11.jar                        │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-jdbc-7.0.11.jar                              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-orm-7.0.11.jar                               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-security-config-7.1.3.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-security-core-7.1.3.jar                      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-security-crypto-7.1.3.jar                    │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-security-web-7.1.3.jar                       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-tx-7.0.11.jar                                │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-web-7.0.11.jar                               │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/spring-webmvc-7.0.11.jar                            │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/springdoc-openapi-starter-common-3.1.1.jar          │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/springdoc-openapi-starter-webmvc-api-3.1.1.jar      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/springdoc-openapi-starter-webmvc-ui-3.1.1.jar       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/swagger-annotations-jakarta-2.2.55.jar              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/swagger-core-jakarta-2.2.55.jar                     │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/swagger-models-jakarta-2.2.55.jar                   │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/swagger-ui-5.32.14.jar                              │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/tomcat-embed-core-11.0.27.jar                       │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/tomcat-embed-el-11.0.27.jar                         │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/tomcat-embed-websocket-11.0.27.jar                  │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/txw2-4.0.9.jar                                      │  jar   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ app/BOOT-INF/lib/webjars-locator-lite-1.1.5.jar                      │  jar   │        0        │    -    │
+└──────────────────────────────────────────────────────────────────────┴────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+[19:29:25Z] netbank-frontend:1.0.0-aa99041: SBOM (CycloneDX) és teljes sérülékenységi lista
+[19:29:25Z] SBOM-komponensek száma: 72
+[19:29:25Z] Kapu: javítható HIGH/CRITICAL sérülékenység nem mehet tovább
+
+Report Summary
+
+┌────────────────────────────────────────────────┬────────┬─────────────────┬─────────┐
+│                     Target                     │  Type  │ Vulnerabilities │ Secrets │
+├────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ netbank-frontend:1.0.0-aa99041 (alpine 3.24.2) │ alpine │        0        │    -    │
+└────────────────────────────────────────────────┴────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+localhost:5006/netbank-backend:1.0.0-aa99041
+localhost:5006/netbank-frontend:1.0.0-aa99041
+[19:29:39Z] állapot-commit 35617ad: sync: deploy/ a(z) aa99041 commitból
+[19:29:39Z] állapot-commit 3b15471: release(staging): 1.0.0-aa99041
+[19:29:39Z] állapot-commit efcaf7d: release(production): első telepítés, 1.0.0-aa99041
+[19:29:39Z] OpenTofu: névterek, kvóták, titkok, Argo CD
+ephemeral.random_password.database["staging"]: Opening...
+ephemeral.random_password.database["production"]: Opening...
+ephemeral.random_password.grafana: Opening...
+ephemeral.random_password.app["staging/jwt-refresh"]: Opening...
+ephemeral.random_password.app["staging/admin-password"]: Opening...
+ephemeral.random_password.app["production/admin-password"]: Opening...
+ephemeral.random_password.app["production/demo-password"]: Opening...
+ephemeral.random_password.app["staging/demo-password"]: Opening...
+ephemeral.random_password.app["staging/jwt-access"]: Opening...
+ephemeral.random_password.database["production"]: Open complete after 0s
+ephemeral.random_password.app["production/jwt-access"]: Opening...
+ephemeral.random_password.database["staging"]: Open complete after 0s
+ephemeral.random_password.app["staging/jwt-access"]: Open complete after 0s
+ephemeral.random_password.app["production/jwt-refresh"]: Opening...
+ephemeral.random_password.app["staging/jwt-refresh"]: Open complete after 0s
+ephemeral.random_password.grafana: Open complete after 0s
+ephemeral.random_password.app["production/admin-password"]: Open complete after 0s
+ephemeral.random_password.app["production/demo-password"]: Open complete after 0s
+ephemeral.random_password.app["staging/admin-password"]: Open complete after 0s
+ephemeral.random_password.app["staging/demo-password"]: Open complete after 0s
+ephemeral.random_password.app["production/jwt-access"]: Open complete after 0s
+ephemeral.random_password.app["production/jwt-refresh"]: Open complete after 0s
+ephemeral.random_password.grafana: Closing...
+ephemeral.random_password.app["production/jwt-refresh"]: Closing...
+ephemeral.random_password.database["staging"]: Closing...
+ephemeral.random_password.app["staging/admin-password"]: Closing...
+ephemeral.random_password.app["staging/jwt-refresh"]: Closing...
+ephemeral.random_password.app["production/admin-password"]: Closing...
+ephemeral.random_password.app["staging/demo-password"]: Closing...
+ephemeral.random_password.database["production"]: Closing...
+ephemeral.random_password.app["staging/jwt-access"]: Closing...
+ephemeral.random_password.app["production/demo-password"]: Closing...
+ephemeral.random_password.app["production/jwt-access"]: Closing...
+ephemeral.random_password.grafana: Close complete after 0s
+ephemeral.random_password.app["staging/admin-password"]: Close complete after 0s
+ephemeral.random_password.app["staging/jwt-refresh"]: Close complete after 0s
+ephemeral.random_password.app["production/demo-password"]: Close complete after 0s
+ephemeral.random_password.app["production/jwt-access"]: Close complete after 0s
+ephemeral.random_password.database["staging"]: Close complete after 0s
+ephemeral.random_password.app["staging/demo-password"]: Close complete after 0s
+ephemeral.random_password.database["production"]: Close complete after 0s
+ephemeral.random_password.app["production/jwt-refresh"]: Close complete after 0s
+ephemeral.random_password.app["staging/jwt-access"]: Close complete after 0s
+ephemeral.random_password.app["production/admin-password"]: Close complete after 0s
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+OpenTofu will perform the following actions:
+
+  # helm_release.argocd will be created
+  + resource "helm_release" "argocd" {
+      + atomic                     = false
+      + chart                      = "argo-cd"
+      + cleanup_on_fail            = false
+      + create_namespace           = false
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "argocd"
+      + namespace                  = "argocd"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + repository                 = "https://argoproj.github.io/argo-helm"
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 600
+      + upgrade_install            = false
+      + values                     = [
+          + <<-EOT
+                "applicationSet":
+                  "replicas": 0
+                "configs":
+                  "cm":
+                    "timeout.reconciliation": "30s"
+                    "timeout.reconciliation.jitter": "0s"
+                  "params":
+                    "server.insecure": true
+                "dex":
+                  "enabled": false
+                "notifications":
+                  "enabled": false
+                "server":
+                  "service":
+                    "nodePortHttp": 30083
+                    "type": "NodePort"
+            EOT,
+        ]
+      + verify                     = false
+      + version                    = "10.20.9"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # helm_release.root will be created
+  + resource "helm_release" "root" {
+      + atomic                     = false
+      + chart                      = "argocd-apps"
+      + cleanup_on_fail            = false
+      + create_namespace           = false
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "root"
+      + namespace                  = "argocd"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + repository                 = "https://argoproj.github.io/argo-helm"
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 300
+      + upgrade_install            = false
+      + values                     = [
+          + <<-EOT
+                "applications":
+                  "root":
+                    "destination":
+                      "namespace": "argocd"
+                      "server": "https://kubernetes.default.svc"
+                    "namespace": "argocd"
+                    "project": "default"
+                    "source":
+                      "helm":
+                        "valuesObject":
+                          "environments":
+                          - "production"
+                          - "staging"
+                          "repoURL": "git://netbank-git/state.git"
+                          "revision": "main"
+                      "path": "deploy/argocd"
+                      "repoURL": "git://netbank-git/state.git"
+                      "targetRevision": "main"
+                    "syncPolicy":
+                      "automated":
+                        "prune": true
+                        "selfHeal": true
+            EOT,
+        ]
+      + verify                     = false
+      + version                    = "2.0.10"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # kubernetes_namespace_v1.app["production"] will be created
+  + resource "kubernetes_namespace_v1" "app" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "app.kubernetes.io/managed-by"       = "opentofu"
+              + "pod-security.kubernetes.io/enforce" = "restricted"
+            }
+          + name             = "netbank-production"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_namespace_v1.app["staging"] will be created
+  + resource "kubernetes_namespace_v1" "app" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "app.kubernetes.io/managed-by"       = "opentofu"
+              + "pod-security.kubernetes.io/enforce" = "restricted"
+            }
+          + name             = "netbank-staging"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_namespace_v1.argocd will be created
+  + resource "kubernetes_namespace_v1" "argocd" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "app.kubernetes.io/managed-by"       = "opentofu"
+              + "pod-security.kubernetes.io/enforce" = "baseline"
+            }
+          + name             = "argocd"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_namespace_v1.monitoring will be created
+  + resource "kubernetes_namespace_v1" "monitoring" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "app.kubernetes.io/managed-by"       = "opentofu"
+              + "pod-security.kubernetes.io/enforce" = "restricted"
+            }
+          + name             = "monitoring"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_resource_quota_v1.app["production"] will be created
+  + resource "kubernetes_resource_quota_v1" "app" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "environment"
+          + namespace        = "netbank-production"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + spec {
+          + hard = {
+              + "limits.cpu"             = "8"
+              + "limits.memory"          = "4Gi"
+              + "persistentvolumeclaims" = "4"
+              + "requests.cpu"           = "1"
+              + "requests.memory"        = "2Gi"
+            }
+        }
+    }
+
+  # kubernetes_resource_quota_v1.app["staging"] will be created
+  + resource "kubernetes_resource_quota_v1" "app" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "environment"
+          + namespace        = "netbank-staging"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + spec {
+          + hard = {
+              + "limits.cpu"             = "8"
+              + "limits.memory"          = "4Gi"
+              + "persistentvolumeclaims" = "4"
+              + "requests.cpu"           = "1"
+              + "requests.memory"        = "2Gi"
+            }
+        }
+    }
+
+  # kubernetes_secret_v1.app["production"] will be created
+  + resource "kubernetes_secret_v1" "app" {
+      + binary_data_wo                 = (write-only attribute)
+      + data                           = (sensitive value)
+      + data_wo                        = (write-only attribute)
+      + data_wo_revision               = 1
+      + id                             = (known after apply)
+      + type                           = "Opaque"
+      + wait_for_service_account_token = true
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "app"
+          + namespace        = "netbank-production"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_secret_v1.app["staging"] will be created
+  + resource "kubernetes_secret_v1" "app" {
+      + binary_data_wo                 = (write-only attribute)
+      + data                           = (sensitive value)
+      + data_wo                        = (write-only attribute)
+      + data_wo_revision               = 1
+      + id                             = (known after apply)
+      + type                           = "Opaque"
+      + wait_for_service_account_token = true
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "app"
+          + namespace        = "netbank-staging"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_secret_v1.database["production"] will be created
+  + resource "kubernetes_secret_v1" "database" {
+      + binary_data_wo                 = (write-only attribute)
+      + data                           = (sensitive value)
+      + data_wo                        = (write-only attribute)
+      + data_wo_revision               = 1
+      + id                             = (known after apply)
+      + type                           = "Opaque"
+      + wait_for_service_account_token = true
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "database"
+          + namespace        = "netbank-production"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_secret_v1.database["staging"] will be created
+  + resource "kubernetes_secret_v1" "database" {
+      + binary_data_wo                 = (write-only attribute)
+      + data                           = (sensitive value)
+      + data_wo                        = (write-only attribute)
+      + data_wo_revision               = 1
+      + id                             = (known after apply)
+      + type                           = "Opaque"
+      + wait_for_service_account_token = true
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "database"
+          + namespace        = "netbank-staging"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_secret_v1.grafana will be created
+  + resource "kubernetes_secret_v1" "grafana" {
+      + binary_data_wo                 = (write-only attribute)
+      + data                           = (sensitive value)
+      + data_wo                        = (write-only attribute)
+      + data_wo_revision               = 1
+      + id                             = (known after apply)
+      + type                           = "Opaque"
+      + wait_for_service_account_token = true
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "grafana-admin"
+          + namespace        = "monitoring"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+Plan: 13 to add, 0 to change, 0 to destroy.
+ephemeral.random_password.database["production"]: Opening...
+ephemeral.random_password.app["production/demo-password"]: Opening...
+ephemeral.random_password.app["staging/jwt-access"]: Opening...
+ephemeral.random_password.database["staging"]: Opening...
+ephemeral.random_password.app["staging/admin-password"]: Opening...
+ephemeral.random_password.app["production/jwt-refresh"]: Opening...
+ephemeral.random_password.app["production/admin-password"]: Opening...
+ephemeral.random_password.grafana: Opening...
+ephemeral.random_password.app["production/demo-password"]: Open complete after 0s
+ephemeral.random_password.app["production/jwt-refresh"]: Open complete after 0s
+ephemeral.random_password.app["staging/demo-password"]: Opening...
+ephemeral.random_password.app["staging/jwt-refresh"]: Opening...
+ephemeral.random_password.app["staging/admin-password"]: Open complete after 0s
+ephemeral.random_password.database["production"]: Open complete after 0s
+ephemeral.random_password.app["staging/jwt-access"]: Open complete after 0s
+ephemeral.random_password.app["production/jwt-access"]: Opening...
+ephemeral.random_password.app["production/admin-password"]: Open complete after 0s
+ephemeral.random_password.grafana: Open complete after 0s
+ephemeral.random_password.database["staging"]: Open complete after 0s
+ephemeral.random_password.app["staging/jwt-refresh"]: Open complete after 0s
+ephemeral.random_password.app["staging/demo-password"]: Open complete after 0s
+ephemeral.random_password.app["production/jwt-access"]: Open complete after 0s
+kubernetes_namespace_v1.argocd: Creating...
+kubernetes_namespace_v1.app["staging"]: Creating...
+kubernetes_namespace_v1.app["production"]: Creating...
+kubernetes_namespace_v1.monitoring: Creating...
+kubernetes_namespace_v1.monitoring: Creation complete after 0s [id=monitoring]
+kubernetes_namespace_v1.app["production"]: Creation complete after 0s [id=netbank-production]
+kubernetes_namespace_v1.app["staging"]: Creation complete after 0s [id=netbank-staging]
+kubernetes_namespace_v1.argocd: Creation complete after 0s [id=argocd]
+kubernetes_secret_v1.grafana: Creating...
+kubernetes_secret_v1.database["production"]: Creating...
+kubernetes_secret_v1.app["production"]: Creating...
+kubernetes_secret_v1.database["staging"]: Creating...
+kubernetes_secret_v1.app["staging"]: Creating...
+kubernetes_resource_quota_v1.app["production"]: Creating...
+kubernetes_resource_quota_v1.app["staging"]: Creating...
+kubernetes_secret_v1.database["staging"]: Creation complete after 0s [id=netbank-staging/database]
+kubernetes_secret_v1.app["staging"]: Creation complete after 0s [id=netbank-staging/app]
+kubernetes_secret_v1.app["production"]: Creation complete after 0s [id=netbank-production/app]
+kubernetes_secret_v1.database["production"]: Creation complete after 0s [id=netbank-production/database]
+kubernetes_secret_v1.grafana: Creation complete after 0s [id=monitoring/grafana-admin]
+kubernetes_resource_quota_v1.app["production"]: Creation complete after 0s [id=netbank-production/environment]
+kubernetes_resource_quota_v1.app["staging"]: Creation complete after 1s [id=netbank-staging/environment]
+helm_release.argocd: Creating...
+helm_release.argocd: Still creating... [10s elapsed]
+helm_release.argocd: Still creating... [20s elapsed]
+helm_release.argocd: Still creating... [30s elapsed]
+helm_release.argocd: Creation complete after 39s [id=argocd]
+helm_release.root: Creating...
+helm_release.root: Creation complete after 1s [id=root]
+ephemeral.random_password.grafana: Closing...
+ephemeral.random_password.app["production/admin-password"]: Closing...
+ephemeral.random_password.app["production/jwt-refresh"]: Closing...
+ephemeral.random_password.database["staging"]: Closing...
+ephemeral.random_password.app["staging/jwt-refresh"]: Closing...
+ephemeral.random_password.app["production/jwt-access"]: Closing...
+ephemeral.random_password.app["staging/demo-password"]: Closing...
+ephemeral.random_password.app["staging/admin-password"]: Closing...
+ephemeral.random_password.app["staging/jwt-access"]: Closing...
+ephemeral.random_password.database["production"]: Closing...
+ephemeral.random_password.app["production/demo-password"]: Closing...
+ephemeral.random_password.database["staging"]: Close complete after 0s
+ephemeral.random_password.app["production/demo-password"]: Close complete after 0s
+ephemeral.random_password.app["staging/admin-password"]: Close complete after 0s
+ephemeral.random_password.grafana: Close complete after 0s
+ephemeral.random_password.app["production/jwt-access"]: Close complete after 0s
+ephemeral.random_password.app["staging/jwt-refresh"]: Close complete after 0s
+ephemeral.random_password.app["staging/jwt-access"]: Close complete after 0s
+ephemeral.random_password.database["production"]: Close complete after 0s
+ephemeral.random_password.app["staging/demo-password"]: Close complete after 0s
+ephemeral.random_password.app["production/admin-password"]: Close complete after 0s
+ephemeral.random_password.app["production/jwt-refresh"]: Close complete after 0s
+
+Apply complete! Resources: 13 added, 0 changed, 0 destroyed.
+[19:30:28Z] root: szinkronban
+[19:32:31Z] monitoring: szinkronban
+[19:32:40Z] staging: fut a(z) 1.0.0-aa99041 (9 mp)
+============================= test session starts ==============================
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+e2e/test_flows.py::test_expected_version_is_running PASSED               [ 14%]
+e2e/test_flows.py::test_frontend_serves_every_route_with_security_headers PASSED [ 28%]
+e2e/test_flows.py::test_flow_1_registration_approval_and_first_account PASSED [ 42%]
+e2e/test_flows.py::test_flow_2_transfer_with_safe_retry PASSED           [ 57%]
+e2e/test_flows.py::test_flow_3_currency_exchange_within_own_accounts PASSED [ 71%]
+e2e/test_flows.py::test_rejected_transfers_move_no_money PASSED          [ 85%]
+e2e/test_flows.py::test_metrics_are_not_public PASSED                    [100%]
+
+======================= 7 passed, 1 deselected in 3.08s ========================
+[19:32:46Z] production: fut a(z) 1.0.0-aa99041 (0 mp)
+============================= test session starts ==============================
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+e2e/test_flows.py::test_expected_version_is_running PASSED               [ 14%]
+e2e/test_flows.py::test_frontend_serves_every_route_with_security_headers PASSED [ 28%]
+e2e/test_flows.py::test_flow_1_registration_approval_and_first_account PASSED [ 42%]
+e2e/test_flows.py::test_flow_2_transfer_with_safe_retry PASSED           [ 57%]
+e2e/test_flows.py::test_flow_3_currency_exchange_within_own_accounts PASSED [ 71%]
+e2e/test_flows.py::test_rejected_transfers_move_no_money PASSED          [ 85%]
+e2e/test_flows.py::test_metrics_are_not_public PASSED                    [100%]
+
+======================= 7 passed, 1 deselected in 3.84s ========================
+NAME         SYNC STATUS   HEALTH STATUS
+monitoring   Synced        Healthy
+production   Synced        Healthy
+root         Synced        Healthy
+staging      Synced        Healthy
+[19:32:51Z] staging: 1.0.0-aa99041, séma 4
+[19:32:52Z]   localhost:5006/netbank-backend@sha256:38b113d7c5122aafa676b0b604ad4723b243f213c1c9da20912a5a423f5f9153
+[19:32:52Z]   localhost:5006/netbank-frontend@sha256:6ea698a898c7e88de5d6984c51456abcbd95997cb67fb89ced131258a585b058
+[19:32:52Z] production: 1.0.0-aa99041, séma 4
+[19:32:52Z]   localhost:5006/netbank-backend@sha256:38b113d7c5122aafa676b0b604ad4723b243f213c1c9da20912a5a423f5f9153
+[19:32:52Z]   localhost:5006/netbank-frontend@sha256:6ea698a898c7e88de5d6984c51456abcbd95997cb67fb89ced131258a585b058
+[19:32:52Z] Staging http://127.0.0.1:8280  Production http://127.0.0.1:8281
+[19:32:52Z] Grafana http://127.0.0.1:8282  Argo CD http://127.0.0.1:8283  Prometheus http://127.0.0.1:8284
+[19:32:52Z] UP OK
