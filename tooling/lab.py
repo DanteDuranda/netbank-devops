@@ -676,7 +676,7 @@ def up() -> None:
 
 
 def down() -> None:
-    run("kind", "delete", "cluster", "--name", CLUSTER, check=False)
+    run("kind", "delete", "cluster", "--name", CLUSTER)
     run("docker", "rm", "-f", "netbank-registry", "netbank-git", check=False, quiet=True)
     run("docker", "volume", "rm", "netbank-registry", check=False, quiet=True)
     # A Git-kötetet ez a konténer is használja, ezért nem törölhető, csak kiüríthető.
