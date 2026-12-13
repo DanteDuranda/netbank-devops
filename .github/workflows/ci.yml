@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  pull_request:
+  # Kézi indítás arra az esetre, amikor a paths-ignore miatt nem indul futás: egy feltöltésnél
+  # csak az utolsó commit fájljai számítanak, ha az új ág létrehozása.
+  workflow_dispatch:
+  push:
+    branches: [main]
+    # A kiadási commitok csak release.yaml fájlt írnak; ezekből nem készülhet újabb kiadás.
+    paths-ignore: ["deploy/envs/*/release.yaml", "docs/**", "evidence/**", "**.md"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Statikus ellenőrzések
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # a titokkeresés a teljes történetet nézi
+          persist-credentials: false
+      - run: sh dev check
+
+  test:
+    name: Backend- és frontend-tesztek
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sh dev test
+
+  compose:
+    name: Felhasználói folyamatok Compose-on
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sh dev compose
+
+  scan:
+    name: Image-ek, sérülékenységi kapu, SBOM
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sh dev scan
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: sbom-es-serulekenysegek
+          path: .local/reports/
+          include-hidden-files: true
+
+  lab:
+    name: Telepítés és helyreállítási próbák kind-klaszteren
+    needs: [check, test, compose, scan]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sh dev up
+      - run: sh dev drill all
+      - name: Állapot hiba esetén
+        if: failure()
+        run: |
+          sh dev k get applications,pods,jobs,events -A || true
+          sh dev k describe applications -n argocd || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: probak-bizonyitekai
+          path: .local/evidence/
+          include-hidden-files: true
+
+  release:
+    name: Kiadás stagingre (GHCR + Git)
+    needs: lab
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # a kívánt állapot (release.yaml) commitolása
+      packages: write # image feltöltése
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Építés és sérülékenységi kapu
+        run: sh dev scan
+      - name: Az ellenőrzött image-ek feltöltése
+        id: push
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          version="$(cat VERSION)-${GITHUB_SHA::7}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          printf '%s' "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          for component in backend frontend; do
+            repository="ghcr.io/${GITHUB_REPOSITORY,,}-$component"
+            docker tag "netbank-$component:$version" "$repository:$version"
+            docker push "$repository:$version"
+            image="$(docker image inspect "$repository:$version" --format '{{json .RepoDigests}}' \
+              | jq -r --arg r "$repository@" '.[] | select(startswith($r))')"
+            echo "$component=$image" >> "$GITHUB_OUTPUT"
+          done
+      - name: A kívánt állapot frissítése Gitben
+        env:
+          VERSION: ${{ steps.push.outputs.version }}
+          BACKEND: ${{ steps.push.outputs.backend }}
+          FRONTEND: ${{ steps.push.outputs.frontend }}
+        run: |
+          test -n "$BACKEND" && test -n "$FRONTEND"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --quiet origin main
+          yq -i '.image.version = strenv(VERSION) | .image.backend = strenv(BACKEND) | .image.frontend = strenv(FRONTEND)' \
+            deploy/envs/staging/release.yaml
+          git commit --quiet --message "release(staging): $VERSION" deploy/envs/staging/release.yaml
+          git push origin HEAD:main
