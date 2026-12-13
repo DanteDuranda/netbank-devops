@@ -2,10 +2,20 @@
 
 **Eszköz:** Claude Code (Claude Opus 5.5).
 
-**Ki mit csinált:** az alap netbank a saját, korábbi kurzusprojektem. Ebben a projektmunkában a hibajavításokat, a
-teszteket, a DevOps-konfigurációt és a dokumentáció szövegét az AI írta, és ő futtatta az ellenőrzéseket is a saját
-gépemen. Az én döntésem volt, hogy a meglévő projektemre épüljön a munka. A commitok `Co-Authored-By` sora is jelzi
-az AI részvételét.
+## Ki mit csinált
+
+**Az én részem:**
+
+- **Az alkalmazás.** A netbank a saját, korábbi kurzusprojektem; erre épül minden, ami itt van.
+- **Az irány.** Először egy másik, az AI által készített mintarendszerre épült a megoldás. Én kértem, hogy helyette a
+  saját projektem kapja meg a DevOps-környezetet, külön repositoryban.
+- **A jóváhagyások.** A repository nyilvánossá tételéről és a gépemet érintő beavatkozásokról (a Docker és a WSL
+  újraindítása) én döntöttem.
+- **A számonkérés.** Beadás előtt rákérdeztem, hogy a megoldás lefedi-e a követelményeket. Az AI emiatt újra összevetette
+  a kiírással, és egy túlzó állítást talált a README-ben; ez javítva lett.
+
+**Az AI része:** a hibajavítások, a tesztek, a DevOps-konfiguráció és a dokumentáció szövege. Az ellenőrzéseket is az AI
+futtatta, a saját gépemen és GitHubon. A commitok `Co-Authored-By` sora is jelzi a részvételét.
 
 **Titkok:** az eredeti projekt forrásában volt egy árfolyam-API-kulcs és két JWT-aláíró kulcs, és az AI a forrást
 olvasta, tehát ezeket láthatta. Emiatt ezek nem kerültek át ide, a repository új történettel indult, és a régi kulcsok

@@ -42,7 +42,8 @@ sh dev down        # minden törlése
 | <http://127.0.0.1:8284> | Prometheus |
 
 A labor jelszavai: [üzemeltetés](docs/uzemeltetes.md#hozzaferes). A `sh dev` paraméter nélkül kiírja az összes
-parancsot. A CI ugyanezeket futtatja.
+parancsot. A CI ezek közül
+a `check`, `test`, `compose`, `scan`, `up` és `drill all` parancsot futtatja.
 
 ## Felhasználói folyamatok
 
